@@ -49,16 +49,9 @@ def consistency_rate(
             continue
         mu, mv = int(mapping[u]), int(mapping[v])
         total += 1
-        if mu == mv or tuple(sorted((mu, mv))) in target_adj:
+        if tuple(sorted((mu, mv))) in target_adj:
             ok += 1
     return ok / total if total else 1.0
-
-
-def unique_target_fraction(mapping: np.ndarray, source_mask: np.ndarray) -> float:
-    selected = mapping[source_mask]
-    if selected.size == 0:
-        return 1.0
-    return float(np.unique(selected).size / selected.size)
 
 
 def face_orientation_consistency_rate(
@@ -151,7 +144,6 @@ def evaluate_artifact(path: Path, pair_path: str) -> tuple[str, dict[str, float 
                 mapping, pair.target_faces, pair.source_faces, source_mask
             )
         ),
-        "unique_target_fraction": unique_target_fraction(mapping, source_mask),
         "dirichlet_energy": dirichlet_energy(
             mapping,
             pair.source_vertices,

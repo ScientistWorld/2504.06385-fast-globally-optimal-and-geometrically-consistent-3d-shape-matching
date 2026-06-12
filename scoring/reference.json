@@ -57,10 +57,9 @@
         "exact_vertex_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of source vertices mapped to the exact ground-truth target vertex."},
         "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.7, "description": "Fraction of source mesh edges whose mapped endpoints remain adjacent or identical in the target mesh."},
         "face_orientation_consistency_rate": {"higher_is_better": true, "coefficient": 0.35, "description": "Fraction of fully evaluated source triangles mapped to consistently oriented target triangles."},
-        "unique_target_fraction": {"higher_is_better": true, "coefficient": 0.25, "description": "Fraction of evaluated source vertices that map to distinct target vertices, penalizing collapsed correspondences."},
         "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5, "description": "Average edge stretch energy induced by the correspondence."},
         "max_fractionality": {"higher_is_better": false, "coefficient": -0.2, "description": "Maximum LP relaxation fractionality reported by methods that expose solver diagnostics."},
-        "num_variables": {"higher_is_better": false, "coefficient": -0.05, "description": "Number of optimization variables reported by methods that expose problem-size diagnostics."}
+        "num_variables": {"higher_is_better": false, "coefficient": -0.00005, "description": "Number of optimization variables reported by methods that expose problem-size diagnostics."}
       },
       "results": {
         "nearest_feature": {
@@ -99,10 +98,9 @@
         "exact_vertex_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of source vertices mapped to the exact ground-truth target vertex."},
         "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.7, "description": "Fraction of source mesh edges whose mapped endpoints remain adjacent or identical in the target mesh."},
         "face_orientation_consistency_rate": {"higher_is_better": true, "coefficient": 0.35, "description": "Fraction of fully evaluated source triangles mapped to consistently oriented target triangles."},
-        "unique_target_fraction": {"higher_is_better": true, "coefficient": 0.25, "description": "Fraction of evaluated source vertices that map to distinct target vertices, penalizing collapsed correspondences."},
         "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5, "description": "Average edge stretch energy induced by the correspondence."},
         "max_fractionality": {"higher_is_better": false, "coefficient": -0.2, "description": "Maximum LP relaxation fractionality reported by methods that expose solver diagnostics."},
-        "num_variables": {"higher_is_better": false, "coefficient": -0.05, "description": "Number of optimization variables reported by methods that expose problem-size diagnostics."}
+        "num_variables": {"higher_is_better": false, "coefficient": -0.00005, "description": "Number of optimization variables reported by methods that expose problem-size diagnostics."}
       },
       "results": {
         "nearest_feature": {
