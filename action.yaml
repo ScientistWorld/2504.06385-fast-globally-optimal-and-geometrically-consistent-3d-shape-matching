@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Continuation audit restored core_claim; CPU test job verifies the expanded GeCo reproduction on both synthetic mesh-pair experiments and writes updated scores."
+notes: "Rerun CPU reproduction after fixing the second synthetic fixture recipe and adding generator-version refresh for managed data files."
