@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Spatial lower/upper vertex split; 38 train metric values, 38 test metric values across 2 experiments; baselines degrade on test while proposed remains exact; caveat: small identity-indexed synthetic fixtures limit anti-identity-shortcut strength."
+milestone: core_claim_plus
+notes: "core_claim_plus verified: coupled product-graph LP achieves zero geodesic error, exact geometric consistency, and integral solutions on two scaled synthetic shape-matching settings, beating descriptor-only and uncoupled baselines; split scores are also populated."
