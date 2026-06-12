@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Re-run split evaluation after tightening geometric consistency, removing saturated injectivity metric, and rescaling resource coefficient."
+notes: "Spatial lower/upper vertex split; 38 train metric values, 38 test metric values across 2 experiments; baselines degrade on test while proposed remains exact; caveat: small identity-indexed synthetic fixtures limit anti-identity-shortcut strength."
