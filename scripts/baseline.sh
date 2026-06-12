@@ -16,6 +16,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 python baseline/nearest_feature.py --data data/synthetic_grid_pair.npz --output outputs/nearest_feature.json
 bash scripts/evaluate.sh

@@ -18,5 +18,6 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 python -c "from data.synthetic_mesh import ensure_default_dataset; ensure_default_dataset('data/synthetic_grid_pair.npz')"

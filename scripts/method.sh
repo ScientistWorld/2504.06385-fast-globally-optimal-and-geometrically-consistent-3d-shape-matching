@@ -9,6 +9,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 mkdir -p outputs
 python method/geco_lp.py --data data/synthetic_grid_pair.npz --output outputs/geco3d_coupled_lp.json
