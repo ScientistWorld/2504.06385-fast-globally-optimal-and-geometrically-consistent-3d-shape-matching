@@ -30,6 +30,8 @@ The paper uses Gurobi and real remeshed shape datasets. This portable environmen
 
 Resolved: job `b62fe56c-4eb` exposed an entrypoint import-path bug. No method results were produced in that run.
 
+Current turn: local validation on the login Python could not be trusted after a `uv pip install --system numpy scipy` produced a corrupted local NumPy import (`source code string cannot contain null bytes`). The container setup still declares the required dependencies in `environment/setup.sh`; submitting a CPU test job to validate the packaged environment rather than relying on this login interpreter.
+
 Known limitation: the current `reference.json` includes a workspace-specific synthetic benchmark target in addition to paper-reported tables so the validator can compare `scores.json`. The paper-table entries remain documented for context, but the completed reproduction score is the synthetic scaled experiment.
 
 ## Deviations from Paper
