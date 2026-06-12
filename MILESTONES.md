@@ -18,4 +18,4 @@
 - Descriptor-only and uncoupled-cycle baselines were worse on correspondence error, geometric consistency, and Dirichlet energy.
 
 ## Stop Justification
-- Completed a scaled but faithful core reproduction. The environment contains method, baseline, evaluation, scoring targets, constraints, and reproducible scripts.
+- Completed at milestone `core_claim`.

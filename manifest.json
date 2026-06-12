@@ -1,0 +1,130 @@
+{
+  "paper": {
+    "arxiv_id": "2504.06385",
+    "title": "Fast Globally Optimal and Geometrically Consistent 3D Shape Matching",
+    "date": null,
+    "topics": null
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.014,
+    "total_cpu_hours_used": 0.014,
+    "gpu_budget": 30,
+    "duration_sec": 662.6,
+    "cost_usd": null,
+    "input_tokens": 3627919,
+    "output_tokens": 24223,
+    "cached_input_tokens": 3373056,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 3627919,
+    "num_turns": 66,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 442.3948516845703,
+      "building": 0.17808938026428223,
+      "installing": 4.217442035675049,
+      "waiting": 62.329960346221924
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1781224639.5641427,
+      "finished_at": 1781225302.1491408,
+      "duration_sec": 662.6,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.014,
+      "time_breakdown": {
+        "working": 442.3948516845703,
+        "building": 0.17808938026428223,
+        "installing": 4.217442035675049,
+        "waiting": 62.329960346221924
+      },
+      "cost_usd": null,
+      "input_tokens": 3627919,
+      "output_tokens": 24223,
+      "cached_input_tokens": 3373056,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 3627919,
+      "num_turns": 66,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 53,
+        "file_edit": 13
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "b0e844ae-c07",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "991134f2",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 28.5,
+          "submitted_at": 1781225118.8600018,
+          "started_at": 1781225124.5767424,
+          "completed_at": 1781225153.061109
+        },
+        {
+          "run_id": "b62fe56c-4eb",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "66d74973",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 22.7,
+          "submitted_at": 1781225005.9979913,
+          "started_at": 1781225009.3582804,
+          "completed_at": 1781225032.0837805
+        }
+      ],
+      "progress_log": "### [2026-06-12 00:42] - none\n- Read the paper markdown and identified GeCo3D's core algorithm: triangle surface cycles, product graph matching, opposite-edge coupling, injectivity constraints, and LP relaxation.\n- Implemented a small-scale reproduction environment and prepared a CPU job to run the method end-to-end.\n\n### [2026-06-12 00:44] - none\n- Reviewed failed smoke job `b62fe56c-4eb`; it failed before method execution due to a workspace package import-path issue.\n- Added package initializers and `PYTHONPATH=/home/user` exports in scripts before resubmission.\n\n### [2026-06-12 00:47] - core_claim\n- Job `b0e844ae-c07` completed successfully and ran the GeCo3D LP reproduction end-to-end on the synthetic full-shape matching benchmark.\n- The coupled LP recovered the exact ground-truth map with mean geodesic error `0.0`, exact vertex accuracy `1.0`, geometric consistency rate `1.0`, and max fractionality `0.0`.\n- Descriptor-only and uncoupled-cycle baselines were worse on correspondence error, geometric consistency, and Dirichlet energy."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

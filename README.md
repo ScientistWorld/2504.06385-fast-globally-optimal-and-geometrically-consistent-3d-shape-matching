@@ -1,26 +1,115 @@
+# Overview
+
+- **Paper ID:** 2504.06385
+- **Title:** Fast Globally Optimal and Geometrically Consistent 3D Shape Matching
+- **Domain:** Computer Vision / Geometry Processing
+- **TL;DR:** GeCo3D casts geometrically consistent 3D mesh correspondence as a coupled product-graph LP that empirically solves tightly and produces smooth, neighborhood-preserving maps.
+
+## Short Summary
+
+The paper addresses nonrigid 3D shape matching where correspondences should preserve mesh neighborhoods. It represents the source surface as triangle cycles, matches each cycle to the target in a product graph, and couples adjacent cycles through opposite-edge constraints. The optimization is an LP relaxation of a binary minimum-cost hypergraph circulation problem. The reported results improve mean geodesic error and especially Dirichlet smoothness across several shape-matching benchmarks.
+
+## Key Results
+
+- On FAUST, the paper reports mean geodesic error 0.027 and mean Dirichlet energy 0.46 for GeCo3D.
+- Across FAUST, SMAL, DT4D-H, and BeCoS, GeCo3D is reported as matching or improving the best geodesic error and giving the lowest Dirichlet energy.
+- The paper reports integral LP relaxation solutions in its tested instances.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Compute dense correspondences between two triangular surface meshes representing nonrigidly deformed shapes. A successful matcher should assign each source vertex to a target vertex while preserving local mesh neighborhoods as much as possible.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Neighborhood-preserving correspondences are needed for texture transfer, triangulation transfer, statistical shape modeling, deformation analysis, and any downstream task where a pointwise map must not tear or scramble the surface.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A good solution has low ground-truth correspondence error, low deformation/smoothness energy, and high geometric consistency: adjacent source vertices should map to equal or adjacent target vertices. The method should solve the matching problem without relying on a hand-provided initialization.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper introduces GeCo3D, a globally geometrically consistent 3D shape-matching formulation that is solved as an LP relaxation of a binary minimum-cost circulation problem in a hyper product graph.
+
+## Approach
+
+The source mesh is represented as a collection of surface cycles, one cycle per triangle in the main setting. Each source cycle is matched to the target mesh through a product graph whose vertices represent source-target vertex pairings and whose edges represent matching a source cycle edge to a directed target edge or a target self-edge.
+
+The independent product-graph cycle problems are coupled along opposite source mesh edges. Coupling constraints force adjacent source triangles to agree on opposite target edges, while injectivity constraints make each source cycle edge choose exactly one target edge candidate. The resulting binary LP minimizes descriptor and geometric edge costs subject to product-graph flow conservation, edge injectivity, and opposite-edge coupling. The paper solves the LP relaxation and observes integral optima in its experiments.
+
+## Main Claims
+
+The primary claim is that the formulation produces high-quality shape matchings while enforcing global geometric consistency and remaining scalable in practice. Secondary claims include tight LP relaxations in tested instances, improved smoothness compared with competing methods, and applicability beyond full-to-full shape matching.
+
+## Reproduction Scope
+
+This workspace implements the actual coupled product-graph LP on a small tracked synthetic mesh pair. The reproduction scales down the data and solver setting, but it preserves the paper's core computation: triangle surface cycles, product graph variables, flow conservation, injectivity, opposite-edge coupling, LP relaxation, and extraction of vertex correspondences from the LP solution.
+
+---
+
+# Evaluation
+
+## Metrics
+
+Mean geodesic error measures the average target-surface shortest-path distance between the predicted target vertex and the ground-truth target vertex, normalized by the square root of target surface area. Lower is better.
+
+Dirichlet energy measures how much the predicted map stretches mesh edges on average. Lower is better.
+
+Geometric consistency rate is the fraction of source mesh edges whose endpoints map to the same or adjacent target vertices. Higher is better.
+
+Exact vertex accuracy is reported for the synthetic benchmark because its source and target meshes share vertex indexing. Higher is better.
+
+For LP-based methods, maximum fractionality reports how far the relaxed solution is from an integral 0/1 solution. Lower is better; zero indicates a tight LP relaxation.
+
+## Baselines and Targets
+
+The paper reports full-shape matching results on FAUST, SMAL, DT4D-H, and BeCoS, plus partial-to-full SHREC'16 results. The portable reproduction uses a tracked synthetic mesh pair with known correspondence and compares against a descriptor-only nearest-neighbor baseline plus an uncoupled cycle LP ablation.
+
+## Evaluation Protocol
+
+Methods write JSON artifacts in `outputs/` with a `vertex_map` field. `scripts/evaluate.sh` calls only `eval/` code, reads those artifacts, computes metrics on the fixed mesh pair in `data/synthetic_grid_pair.npz`, and writes `scoring/scores.json`.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.0h
+- **Jobs**: 2 total (1 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-12 00:42] - none
+- Read the paper markdown and identified GeCo3D's core algorithm: triangle surface cycles, product graph matching, opposite-edge coupling, injectivity constraints, and LP relaxation.
+- Implemented a small-scale reproduction environment and prepared a CPU job to run the method end-to-end.
+
+### [2026-06-12 00:44] - none
+- Reviewed failed smoke job `b62fe56c-4eb`; it failed before method execution due to a workspace package import-path issue.
+- Added package initializers and `PYTHONPATH=/home/user` exports in scripts before resubmission.
+
+### [2026-06-12 00:47] - core_claim
+- Job `b0e844ae-c07` completed successfully and ran the GeCo3D LP reproduction end-to-end on the synthetic full-shape matching benchmark.
+- The coupled LP recovered the exact ground-truth map with mean geodesic error `0.0`, exact vertex accuracy `1.0`, geometric consistency rate `1.0`, and max fractionality `0.0`.
+- Descriptor-only and uncoupled-cycle baselines were worse on correspondence error, geometric consistency, and Dirichlet energy.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.
