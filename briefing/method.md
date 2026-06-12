@@ -16,4 +16,6 @@ The primary claim is that the formulation produces high-quality shape matchings 
 
 ## Reproduction Scope
 
-This workspace implements the actual coupled product-graph LP on a small tracked synthetic mesh pair. The reproduction scales down the data and solver setting, but it preserves the paper's core computation: triangle surface cycles, product graph variables, flow conservation, injectivity, opposite-edge coupling, LP relaxation, and extraction of vertex correspondences from the LP solution.
+This workspace implements the actual coupled product-graph LP on small synthetic mesh pairs. The reproduction scales down the data and solver setting, but it preserves the paper's core computation: triangle surface cycles, product graph variables, flow conservation, injectivity, opposite-edge coupling, LP relaxation, and extraction of vertex correspondences from the LP solution.
+
+The official code release is included as a source snapshot under `method/upstream_geco/` for provenance. The portable reproduction uses the local SciPy implementation in `method/geco_lp.py` because the upstream example depends on Gurobi and the SpiderMatch feature pipeline.

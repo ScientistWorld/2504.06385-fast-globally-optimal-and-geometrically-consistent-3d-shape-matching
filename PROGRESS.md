@@ -4,6 +4,8 @@
 
 The workspace now contains a small-scale implementation of the paper's GeCo3D LP formulation. It builds product-graph variables for triangle surface cycles, enforces product-graph flow conservation, injectivity of source cycle edge assignments, and coupling of opposite source edges, then solves the LP relaxation with SciPy HiGHS.
 
+The official GeCo code release has been cloned as a lightweight source snapshot in `method/upstream_geco/`. The runnable reproduction remains `method/geco_lp.py` because the upstream package depends on Gurobi plus the SpiderMatch feature-preparation stack.
+
 The evaluation pipeline is separated from the method and reads JSON artifacts from `outputs/`.
 
 ## Results
@@ -20,11 +22,13 @@ On `synthetic_full_shape_matching`:
 
 This supports the paper's core claim in the scaled setting: coupling product-graph cycle matchings enforces geometric consistency, improves correspondence quality over descriptor-only and uncoupled baselines, and the LP relaxation is tight on the tested instance.
 
+Current expansion: the scripts now generate and evaluate a second fixed synthetic pair, `synthetic_twist_shape_matching`, with a different deformation and descriptor ambiguity pattern. This has been prepared for a managed CPU test job; scores and reference-target entries will be finalized after the job produces container-side results.
+
 Post-job validation: `python validate.py --compare` passed after job `94eef77f-080`. The validator confirmed that `eval/` and `data/` do not import from `method/`, evaluation reads generated artifacts rather than rerunning the method, and `scoring/scores.json` matches the tracked scaled benchmark structure.
 
 ## Remaining
 
-To reach higher milestones, expand to additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables.
+To reach higher milestones, verify `synthetic_twist_shape_matching` in the managed container, then update `scoring/reference.json` with the new portable target values and mark `core_claim_plus` if the method remains better than the baselines. Further expansion would use additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables.
 
 ## Issues
 

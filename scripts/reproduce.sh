@@ -21,8 +21,19 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 rm -rf outputs
 mkdir -p outputs
-python -c "from data.synthetic_mesh import ensure_default_dataset; ensure_default_dataset('data/synthetic_grid_pair.npz')"
-python baseline/nearest_feature.py --data data/synthetic_grid_pair.npz --output outputs/nearest_feature.json
-python method/geco_lp.py --data data/synthetic_grid_pair.npz --output outputs/geco3d_coupled_lp.json
-python method/geco_lp.py --data data/synthetic_grid_pair.npz --output outputs/uncoupled_cycle_lp.json --uncoupled
+
+for spec in \
+  "synthetic_full_shape_matching:data/synthetic_grid_pair.npz" \
+  "synthetic_twist_shape_matching:data/synthetic_twist_pair.npz"
+do
+  experiment="${spec%%:*}"
+  data_path="${spec#*:}"
+  out_dir="outputs/${experiment}"
+  mkdir -p "${out_dir}"
+  python -c "from data.synthetic_mesh import ensure_default_dataset; ensure_default_dataset('${data_path}')"
+  python baseline/nearest_feature.py --data "${data_path}" --output "${out_dir}/nearest_feature.json"
+  python method/geco_lp.py --data "${data_path}" --output "${out_dir}/geco3d_coupled_lp.json"
+  python method/geco_lp.py --data "${data_path}" --output "${out_dir}/uncoupled_cycle_lp.json" --uncoupled
+done
+
 bash scripts/evaluate.sh

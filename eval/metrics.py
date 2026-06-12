@@ -16,6 +16,17 @@ from data.synthetic_mesh import (
     undirected_edges,
 )
 
+DEFAULT_EXPERIMENTS = {
+    "synthetic_full_shape_matching": (
+        "data/synthetic_grid_pair.npz",
+        "outputs/synthetic_full_shape_matching",
+    ),
+    "synthetic_twist_shape_matching": (
+        "data/synthetic_twist_pair.npz",
+        "outputs/synthetic_twist_shape_matching",
+    ),
+}
+
 
 def _consistency_rate(mapping: np.ndarray, target_faces: np.ndarray, source_faces: np.ndarray) -> float:
     target_adj = {tuple(sorted(e)) for e in undirected_edges(target_faces)}
@@ -69,6 +80,14 @@ def evaluate_artifact(path: Path, pair_path: str) -> tuple[str, dict]:
     return str(artifact.get("method", path.stem)), metrics
 
 
+def _evaluate_output_dir(out_dir: Path, pair_path: str) -> dict[str, dict]:
+    results = {}
+    for artifact in sorted(out_dir.glob("*.json")):
+        name, metrics = evaluate_artifact(artifact, pair_path)
+        results[name] = metrics
+    return results
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/synthetic_grid_pair.npz")
@@ -76,20 +95,24 @@ def main() -> None:
     parser.add_argument("--scores", default="scoring/scores.json")
     args = parser.parse_args()
     ensure_default_dataset(args.data)
-    out_dir = Path(args.outputs)
-    results = {}
-    for artifact in sorted(out_dir.glob("*.json")):
-        name, metrics = evaluate_artifact(artifact, args.data)
-        results[name] = metrics
-    if not results:
-        raise SystemExit(f"No JSON artifacts found in {out_dir}")
-    scores = {
-        "experiments": {
-            "synthetic_full_shape_matching": {
-                "results": results,
-            }
-        }
-    }
+    out_root = Path(args.outputs)
+    experiments = {}
+    for exp_name, (pair_path, out_dir_name) in DEFAULT_EXPERIMENTS.items():
+        out_dir = Path(out_dir_name)
+        if not out_dir.exists():
+            continue
+        ensure_default_dataset(pair_path)
+        results = _evaluate_output_dir(out_dir, pair_path)
+        if results:
+            experiments[exp_name] = {"results": results}
+
+    if not experiments:
+        results = _evaluate_output_dir(out_root, args.data)
+        if not results:
+            raise SystemExit(f"No JSON artifacts found in {out_root}")
+        experiments["synthetic_full_shape_matching"] = {"results": results}
+
+    scores = {"experiments": experiments}
     score_path = Path(args.scores)
     score_path.parent.mkdir(parents=True, exist_ok=True)
     score_path.write_text(json.dumps(scores, indent=2) + "\n")

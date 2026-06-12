@@ -14,8 +14,8 @@ For LP-based methods, maximum fractionality reports how far the relaxed solution
 
 ## Baselines and Targets
 
-The paper reports full-shape matching results on FAUST, SMAL, DT4D-H, and BeCoS, plus partial-to-full SHREC'16 results. The portable reproduction uses a tracked synthetic mesh pair with known correspondence and compares against a descriptor-only nearest-neighbor baseline plus an uncoupled cycle LP ablation.
+The paper reports full-shape matching results on FAUST, SMAL, DT4D-H, and BeCoS, plus partial-to-full SHREC'16 results. The portable reproduction uses fixed synthetic mesh pairs with known correspondences and compares against a descriptor-only nearest-neighbor baseline plus an uncoupled cycle LP ablation.
 
 ## Evaluation Protocol
 
-Methods write JSON artifacts in `outputs/` with a `vertex_map` field. `scripts/evaluate.sh` calls only `eval/` code, reads those artifacts, computes metrics on the fixed mesh pair in `data/synthetic_grid_pair.npz`, and writes `scoring/scores.json`.
+Methods write JSON artifacts under `outputs/<experiment>/` with a `vertex_map` field. `scripts/evaluate.sh` calls only `eval/` code, reads those artifacts, computes metrics on the fixed mesh pairs in `data/`, and writes `scoring/scores.json`.

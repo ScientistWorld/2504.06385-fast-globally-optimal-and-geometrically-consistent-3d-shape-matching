@@ -7,6 +7,13 @@ Tests whether a method can recover a dense full-to-full correspondence on the fi
 - **Metric:** `mean_geodesic_error` (lower is better)
 - **Run:** `bash scripts/reproduce.sh` to generate artifacts, then `bash scripts/evaluate.sh`
 
+## Additional: synthetic_twist_shape_matching
+
+Tests the same correspondence behavior on a second fixed deformation and descriptor-ambiguity pattern.
+
+- **Metric:** `mean_geodesic_error` (lower is better)
+- **Run:** included in `bash scripts/reproduce.sh`
+
 ## Constraint: geometric_consistency
 
 Tests whether the predicted map preserves local mesh neighborhoods rather than achieving low descriptor cost through torn or scrambled assignments.

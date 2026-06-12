@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
+import os
 from typing import Iterable
 
 import numpy as np
@@ -101,20 +102,39 @@ def _features(vertices: np.ndarray) -> np.ndarray:
     )
 
 
+def _corrupt_features(features: np.ndarray, pairs: Iterable[tuple[int, int]], delta: np.ndarray) -> np.ndarray:
+    out = features.copy()
+    for i, j in pairs:
+        out[i] = features[j] + delta
+    return out
+
+
 def make_pair(name: str = "grid_deformed") -> MeshPair:
     src_v, faces = grid_mesh(3, 3)
     tgt_v = src_v.copy()
     x = tgt_v[:, 0]
     y = tgt_v[:, 1]
-    tgt_v[:, 0] = x + 0.08 * np.sin(math.pi * y) * np.sin(2 * math.pi * x)
-    tgt_v[:, 1] = y + 0.06 * np.sin(math.pi * x) * np.cos(math.pi * y)
-    tgt_v[:, 2] = 0.12 * np.sin(math.pi * x) * np.sin(math.pi * y)
+    if name in {"grid_deformed", "synthetic_full_shape_matching"}:
+        tgt_v[:, 0] = x + 0.08 * np.sin(math.pi * y) * np.sin(2 * math.pi * x)
+        tgt_v[:, 1] = y + 0.06 * np.sin(math.pi * x) * np.cos(math.pi * y)
+        tgt_v[:, 2] = 0.12 * np.sin(math.pi * x) * np.sin(math.pi * y)
+        corrupt_pairs = ((5, 10), (6, 9), (9, 6), (10, 5))
+        delta = np.array([0.015, -0.01, 0.01, 0.0])
+    elif name in {"grid_twist", "synthetic_twist_shape_matching"}:
+        cx = x - 0.5
+        cy = y - 0.5
+        angle = 0.18 * np.sin(math.pi * x) * np.sin(math.pi * y)
+        tgt_v[:, 0] = 0.5 + cx * np.cos(angle) - cy * np.sin(angle)
+        tgt_v[:, 1] = 0.5 + cx * np.sin(angle) + cy * np.cos(angle)
+        tgt_v[:, 2] = 0.10 * np.sin(2 * math.pi * x) * np.sin(math.pi * y)
+        corrupt_pairs = ((1, 4), (4, 1), (11, 14), (14, 11), (6, 9), (9, 6))
+        delta = np.array([0.012, 0.012, -0.008, 0.0])
+    else:
+        raise ValueError(f"Unknown synthetic mesh pair: {name}")
     src_f = _features(src_v)
-    tgt_f = _features(src_v)
+    tgt_f = _corrupt_features(_features(src_v), corrupt_pairs, delta)
     # Deterministic local descriptor corruption makes nearest-neighbour matching
     # imperfect while preserving enough signal for the geometric LP.
-    for i in (5, 6, 9, 10):
-        tgt_f[i] = tgt_f[15 - i] + np.array([0.015, -0.01, 0.01, 0.0])
     return MeshPair(
         name=name,
         source_vertices=src_v,
@@ -156,8 +176,13 @@ def load_pair(path: str) -> MeshPair:
     )
 
 
-def ensure_default_dataset(path: str = "data/synthetic_grid_pair.npz") -> None:
-    import os
+def pair_name_from_path(path: str) -> str:
+    stem = os.path.splitext(os.path.basename(path))[0]
+    if "twist" in stem:
+        return "grid_twist"
+    return "grid_deformed"
 
+
+def ensure_default_dataset(path: str = "data/synthetic_grid_pair.npz") -> None:
     if not os.path.exists(path):
-        save_pair(path)
+        save_pair(path, make_pair(pair_name_from_path(path)))

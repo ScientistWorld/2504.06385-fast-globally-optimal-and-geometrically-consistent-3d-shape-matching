@@ -13,11 +13,11 @@
 # Estimated disk usage after extraction: <1 MB
 #
 # No external downloads are required for the portable synthetic benchmark.
-# The script materializes the small tracked-data fixture if it is absent.
+# The script materializes the small reproducible synthetic fixtures if absent.
 
 set -e
 
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
-python -c "from data.synthetic_mesh import ensure_default_dataset; ensure_default_dataset('data/synthetic_grid_pair.npz')"
+python -c "from data.synthetic_mesh import ensure_default_dataset; ensure_default_dataset('data/synthetic_grid_pair.npz'); ensure_default_dataset('data/synthetic_twist_pair.npz')"
