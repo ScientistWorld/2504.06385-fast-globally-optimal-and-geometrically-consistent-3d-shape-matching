@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed; managed CPU job 1208ef94-05b validated the final run entrypoint and scoring."
+notes: "CPU test job to rerun reproduce.sh plus train/test scoring after aligning split geometric-consistency metrics with the main evaluator."

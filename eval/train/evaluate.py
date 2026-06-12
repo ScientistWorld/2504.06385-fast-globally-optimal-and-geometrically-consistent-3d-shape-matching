@@ -49,7 +49,7 @@ def consistency_rate(
             continue
         mu, mv = int(mapping[u]), int(mapping[v])
         total += 1
-        if tuple(sorted((mu, mv))) in target_adj:
+        if mu == mv or tuple(sorted((mu, mv))) in target_adj:
             ok += 1
     return ok / total if total else 1.0
 
