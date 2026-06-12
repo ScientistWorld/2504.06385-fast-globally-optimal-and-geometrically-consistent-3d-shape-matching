@@ -4,6 +4,8 @@
 
 The workspace now contains a small-scale implementation of the paper's GeCo3D LP formulation. It builds product-graph variables for triangle surface cycles, enforces product-graph flow conservation, injectivity of source cycle edge assignments, and coupling of opposite source edges, then solves the LP relaxation with SciPy HiGHS.
 
+Continuation audit tightened the implementation so coupled source edges may only glue to target directed edges with true reverse directed edges, with self-edges still allowed for collapse. Coupled runs now refuse to decode if the LP relaxation is fractional or if selected incident edge assignments imply a multi-valued source-to-target vertex map.
+
 The official GeCo code release has been cloned as a lightweight source snapshot in `method/upstream_geco/`. The runnable reproduction remains `method/geco_lp.py` because the upstream package depends on Gurobi plus the SpiderMatch feature-preparation stack.
 
 The evaluation pipeline is separated from the method and reads JSON artifacts from `outputs/`.
@@ -55,3 +57,4 @@ Audit note: `scoring/reference.json` contains paper-reported table values plus c
 - **Datasets:** The paper evaluates on FAUST, SMAL, DT4D-H, BeCoS, and SHREC'16. This reproduction starts with a tracked synthetic triangular mesh pair with known correspondence because the original datasets and feature pipelines are large and/or involve external benchmark assets. The task remains nontrivial through descriptor ambiguity and geometric-consistency constraints.
 - **Solver:** The paper uses Gurobi 10. This reproduction uses SciPy HiGHS for the same LP relaxation because Gurobi licensing is not guaranteed in the benchmark container.
 - **Scale:** The paper uses meshes decimated to hundreds or thousands of triangles. This reproduction initially uses an 18-face mesh so the full coupled product-graph LP can be solved quickly in a CPU job.
+- **Distortion bound:** The paper's large-scale experiments add a distortion-bound construction with duplicated product vertices. This reproduction uses the base GeCo3D product graph with target self-edges, which preserves the core cycle/product-graph/coupling LP but omits that runtime-scale enhancement.

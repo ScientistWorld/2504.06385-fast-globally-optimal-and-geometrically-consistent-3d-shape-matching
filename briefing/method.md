@@ -18,4 +18,6 @@ The primary claim is that the formulation produces high-quality shape matchings 
 
 This workspace implements the actual coupled product-graph LP on small synthetic mesh pairs. The reproduction scales down the data and solver setting, but it preserves the paper's core computation: triangle surface cycles, product graph variables, flow conservation, injectivity, opposite-edge coupling, LP relaxation, and extraction of vertex correspondences from the LP solution.
 
+The portable implementation uses the base product graph with target self-edges and does not include the paper's supplementary distortion-bound duplicate-vertex construction. On the open synthetic meshes, coupled source edges are restricted to target directed edges with true reverse directed edges, or target self-edges for collapse, so the opposite-edge glueing constraint remains faithful to the paper's coupled formulation.
+
 The official code release is included as a source snapshot under `method/upstream_geco/` for provenance. The portable reproduction uses the local SciPy implementation in `method/geco_lp.py` because the upstream example depends on Gurobi and the SpiderMatch feature pipeline.

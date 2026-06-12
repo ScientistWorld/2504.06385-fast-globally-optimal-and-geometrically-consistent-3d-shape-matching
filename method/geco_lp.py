@@ -37,11 +37,14 @@ def _target_extended_edges(faces: np.ndarray, n_vertices: int) -> list[tuple[int
     return edges
 
 
-def _opposite_target_index(edges: list[tuple[int, int]]) -> dict[int, int]:
+def _opposite_target_index(edges: list[tuple[int, int]]) -> dict[int, int | None]:
     lookup = {e: i for i, e in enumerate(edges)}
     out = {}
     for i, (u, v) in enumerate(edges):
-        out[i] = lookup[(v, u)] if u != v and (v, u) in lookup else lookup[(u, u)]
+        if u == v:
+            out[i] = lookup[(u, u)]
+        else:
+            out[i] = lookup.get((v, u))
     return out
 
 
@@ -129,10 +132,23 @@ def _coupling_constraints(
         seen.add(tuple(sorted((u, v))))
         ofid, ole = occ[(v, u)]
         for teid in range(len(target_edges)):
+            opposite_teid = opp_tgt[teid]
+            if opposite_teid is None:
+                # A coupled interior source edge cannot be glued to a target
+                # boundary edge that lacks the reverse directed edge.
+                cols.append(by_face_edge_target[(fid, le, teid)])
+                rows.append(row)
+                vals.append(1.0)
+                row += 1
+                cols.append(by_face_edge_target[(ofid, ole, teid)])
+                rows.append(row)
+                vals.append(1.0)
+                row += 1
+                continue
             cols.append(by_face_edge_target[(fid, le, teid)])
             rows.append(row)
             vals.append(1.0)
-            cols.append(by_face_edge_target[(ofid, ole, opp_tgt[teid])])
+            cols.append(by_face_edge_target[(ofid, ole, opposite_teid)])
             rows.append(row)
             vals.append(-1.0)
             row += 1
@@ -177,13 +193,24 @@ def build_and_solve(pair_path: str, coupled: bool = True) -> dict:
         raise RuntimeError(f"LP failed: {res.message}")
 
     x = np.asarray(res.x)
+    max_fractionality = float(np.max(np.minimum(x, 1.0 - x)))
+    if coupled and max_fractionality > 1e-6:
+        raise RuntimeError(
+            "Coupled GeCo3D LP relaxation is fractional; refusing to decode "
+            f"as a globally consistent matching (max fractionality={max_fractionality:.3g})."
+        )
+
     votes = np.zeros((len(pair.source_vertices), len(pair.target_vertices)), dtype=float)
+    selected_targets = [set() for _ in range(len(pair.source_vertices))]
     edge_assignments = []
     for val, var in zip(x, variables):
         if val <= 1e-7:
             continue
         votes[var.src_u, var.tgt_u] += val
         votes[var.src_v, var.tgt_v] += val
+        if val > 1.0 - 1e-6:
+            selected_targets[var.src_u].add(var.tgt_u)
+            selected_targets[var.src_v].add(var.tgt_v)
         edge_assignments.append(
             {
                 "weight": float(val),
@@ -193,6 +220,12 @@ def build_and_solve(pair_path: str, coupled: bool = True) -> dict:
                 "local_edge": var.local_edge,
             }
         )
+    vertex_vote_conflicts = int(sum(len(targets) > 1 for targets in selected_targets))
+    if coupled and vertex_vote_conflicts:
+        raise RuntimeError(
+            "Coupled GeCo3D LP selected inconsistent target vertices for "
+            f"{vertex_vote_conflicts} source vertices."
+        )
     vertex_map = votes.argmax(axis=1).astype(int)
     return {
         "method": "geco3d_coupled_lp" if coupled else "uncoupled_cycle_lp",
@@ -201,7 +234,9 @@ def build_and_solve(pair_path: str, coupled: bool = True) -> dict:
         "objective": float(res.fun),
         "num_variables": int(len(variables)),
         "num_constraints": int(a_eq.shape[0]),
-        "max_fractionality": float(np.max(np.minimum(x, 1.0 - x))),
+        "max_fractionality": max_fractionality,
+        "is_integral": bool(max_fractionality <= 1e-6),
+        "vertex_vote_conflicts": vertex_vote_conflicts,
         "vertex_map": vertex_map.tolist(),
         "edge_assignments": edge_assignments,
     }
