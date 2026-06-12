@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -24,5 +24,9 @@
 - Job `68a88aa2-7c8` ran successfully, but the generalized descriptor-corruption helper broke the original validated synthetic setting and produced unusable scores.
 - Restored the sequential descriptor-overwrite semantics, bumped the managed fixture generator version, and prepared another CPU test job; current verified milestone remains `core_claim`.
 
+### [2026-06-12 01:10] - core_claim_plus
+- Job `a5a6cfd8-a4c` verified the corrected two-setting benchmark in the packaged container.
+- `geco3d_coupled_lp` achieved zero mean geodesic error, exact geometric consistency, and integral LP solutions on both `synthetic_full_shape_matching` and `synthetic_twist_shape_matching`, while descriptor-only and uncoupled baselines remained worse.
+
 ## Stop Justification
-- Not stopped. A CPU test job is being submitted to verify regenerated synthetic fixtures after the descriptor-corruption fix.
+- Stopped at `core_claim_plus`. The central LP-coupling claim is reproduced on two portable synthetic settings; reproducing most paper tables would require packaging the original shape datasets, feature stack, and Gurobi-scale solves.

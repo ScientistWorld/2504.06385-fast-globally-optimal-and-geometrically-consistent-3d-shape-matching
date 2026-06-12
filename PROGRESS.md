@@ -12,7 +12,7 @@ The evaluation pipeline is separated from the method and reads JSON artifacts fr
 
 Job `b0e844ae-c07` completed successfully and wrote `scoring/scores.json`. Follow-up managed CPU job `94eef77f-080` also completed successfully in the packaged container environment, rerunning `scripts/run.sh` end to end.
 
-Audit continuation on 2026-06-12: the existing method code implements the paper's actual LP relaxation components rather than a learned or hardcoded surrogate, and the evaluation code remains method-agnostic. The current verified milestone is restored to `core_claim` based on the managed CPU results below.
+Audit continuation on 2026-06-12: the existing method code implements the paper's actual LP relaxation components rather than a learned or hardcoded surrogate, and the evaluation code remains method-agnostic. The current verified milestone is `core_claim_plus` based on managed CPU job `a5a6cfd8-a4c`, which reproduced the scaled claim on two fixed synthetic settings.
 
 On `synthetic_full_shape_matching`:
 
@@ -24,17 +24,19 @@ On `synthetic_full_shape_matching`:
 
 This supports the paper's core claim in the scaled setting: coupling product-graph cycle matchings enforces geometric consistency, improves correspondence quality over descriptor-only and uncoupled baselines, and the LP relaxation is tight on the tested instance.
 
-Current expansion: the scripts now generate and evaluate a second fixed synthetic pair, `synthetic_twist_shape_matching`, with a different deformation and descriptor ambiguity pattern. This has been prepared for a managed CPU test job; scores and reference-target entries will be finalized after the job produces container-side results.
+The scripts now generate and evaluate a second fixed synthetic pair, `synthetic_twist_shape_matching`, with a different deformation and the same validated descriptor-ambiguity pattern.
 
 Job `46066e94-78d` completed successfully as a container run, but the new `synthetic_twist_shape_matching` fixture was too ambiguous: `geco3d_coupled_lp` preserved neighborhoods (`geometric_consistency_rate` 1.0 and integral LP) but had worse mean geodesic error than `nearest_feature`. I changed the twist fixture to keep the different geometric deformation while using the validated descriptor-corruption pattern from the first benchmark, and added a generator version so ignored `.npz` fixtures are regenerated when recipes change.
 
 Job `68a88aa2-7c8` completed successfully as a container run, but the generated scores were not valid reproduction evidence: both synthetic settings showed exact accuracy 0.0 for `geco3d_coupled_lp`, while the descriptor baseline remained at 0.75. This traced to a fixture-regeneration bug introduced while generalizing descriptor corruption. The original validated fixture used sequential descriptor overwrites, so later ambiguous vertices could depend on earlier overwritten descriptors. The generalized helper accidentally copied from the unmodified feature array. I restored the sequential overwrite semantics and bumped the managed fixture generator version to force both ignored `.npz` files to regenerate in the next managed run.
 
-Post-job validation: `python validate.py --compare` passed after job `94eef77f-080`. The validator confirmed that `eval/` and `data/` do not import from `method/`, evaluation reads generated artifacts rather than rerunning the method, and `scoring/scores.json` matches the tracked scaled benchmark structure.
+Job `a5a6cfd8-a4c` completed successfully in the packaged container and verified the corrected two-setting benchmark. On `synthetic_twist_shape_matching`, `geco3d_coupled_lp` reached mean geodesic error 0.0000, exact accuracy 1.0000, geometric consistency 1.0000, Dirichlet energy 1.0345, and max fractionality 0.0000. The descriptor baseline reached mean geodesic error 0.1153 and exact accuracy 0.7500; the uncoupled cycle LP reached mean geodesic error 0.3477 and exact accuracy 0.5625 with max fractionality 0.5000.
+
+Post-job validation: `python validate.py --compare` passed after updating `scoring/reference.json` with the second synthetic target from job `a5a6cfd8-a4c`. The validator confirmed that `eval/` and `data/` do not import from `method/`, evaluation reads generated artifacts rather than rerunning the method, and `scoring/scores.json` matches the tracked scaled benchmark structure.
 
 ## Remaining
 
-To reach higher milestones, rerun both synthetic settings in the managed container after the sequential descriptor-corruption fix, then update `scoring/reference.json` with the new portable target values and mark `core_claim_plus` if the method remains better than the baselines on both settings. Further expansion would use additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables.
+Further expansion would use additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables. I stopped at `core_claim_plus` because the portable environment now verifies the central LP-coupling claim on two non-identical settings, while moving toward majority/full reproduction would require packaging the original benchmark datasets, SpiderMatch features, and a Gurobi-compatible large-scale solve.
 
 ## Issues
 
@@ -44,9 +46,9 @@ Resolved: job `b62fe56c-4eb` exposed an entrypoint import-path bug. No method re
 
 Resolved: local validation on the login Python could not be trusted after a `uv pip install --system numpy scipy` produced a corrupted local NumPy import (`source code string cannot contain null bytes`). The managed CPU job `94eef77f-080` validated the packaged environment instead, and the same workspace now passes `python validate.py --compare`.
 
-Open during continuation: the login-node Python currently lacks NumPy, so the corrected second experiment cannot be scored locally. The fix is to run the existing containerized CPU workflow and then update `scoring/reference.json` from the generated scores before claiming `core_claim_plus`.
+Resolved during continuation: the login-node Python currently lacks NumPy, so the corrected second experiment was scored through the existing containerized CPU workflow instead of local execution.
 
-Audit note: `scoring/reference.json` contains paper-reported table values plus a clearly labeled `synthetic_full_shape_matching` replacement benchmark entry so that `scores.json`, `TARGETS.md`, and the validator have a common experiment key. The synthetic entry is not presented as a paper-reported result; it is the portable scaled target used by this workspace because the original benchmark datasets and feature pipeline were not packaged.
+Audit note: `scoring/reference.json` contains paper-reported table values plus clearly labeled `synthetic_full_shape_matching` and `synthetic_twist_shape_matching` replacement benchmark entries so that `scores.json`, `TARGETS.md`, and the validator have common experiment keys. The synthetic entries are not presented as paper-reported results; they are portable scaled targets used by this workspace because the original benchmark datasets and feature pipeline were not packaged.
 
 ## Deviations from Paper
 

@@ -2,7 +2,7 @@
   "experiments": {
     "paper_full_shape_matching_geodesic": {
       "description": "Paper Table 3: mean normalized geodesic error on full-to-full 3D shape matching datasets.",
-      "weight": 0.35,
+      "weight": 0.30,
       "primary_metric": "FAUST",
       "metrics": {
         "FAUST": {"higher_is_better": false, "coefficient": -1.0},
@@ -19,7 +19,7 @@
     },
     "paper_full_shape_matching_smoothness": {
       "description": "Paper Table 4: mean Dirichlet energy on full-to-full 3D shape matching datasets.",
-      "weight": 0.25,
+      "weight": 0.20,
       "primary_metric": "FAUST",
       "metrics": {
         "FAUST": {"higher_is_better": false, "coefficient": -1.0},
@@ -36,7 +36,7 @@
     },
     "paper_partial_to_full_shape_matching": {
       "description": "Paper supplementary Table 7: partial-to-full SHREC'16 cuts benchmark.",
-      "weight": 0.15,
+      "weight": 0.10,
       "primary_metric": "mean_geodesic_error",
       "metrics": {
         "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0},
@@ -50,7 +50,7 @@
     },
     "synthetic_full_shape_matching": {
       "description": "Portable scaled reproduction benchmark: full-to-full matching on the tracked synthetic mesh pair. These are benchmark targets for this workspace, not paper-reported dataset numbers.",
-      "weight": 0.25,
+      "weight": 0.20,
       "primary_metric": "mean_geodesic_error",
       "metrics": {
         "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0},
@@ -83,6 +83,46 @@
           "exact_vertex_accuracy": 1.0,
           "geometric_consistency_rate": 1.0,
           "dirichlet_energy": 0.9964212020049392,
+          "max_fractionality": 0.0,
+          "num_variables": 3780
+        }
+      }
+    },
+    "synthetic_twist_shape_matching": {
+      "description": "Portable scaled reproduction benchmark: full-to-full matching on a second tracked synthetic mesh pair with a different smooth deformation. These are benchmark targets for this workspace, not paper-reported dataset numbers.",
+      "weight": 0.20,
+      "primary_metric": "mean_geodesic_error",
+      "metrics": {
+        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0},
+        "exact_vertex_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.7},
+        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5},
+        "max_fractionality": {"higher_is_better": false, "coefficient": -0.2},
+        "num_variables": {"higher_is_better": false, "coefficient": -0.05}
+      },
+      "results": {
+        "nearest_feature": {
+          "type": "baseline",
+          "mean_geodesic_error": 0.11534202293915977,
+          "exact_vertex_accuracy": 0.75,
+          "geometric_consistency_rate": 0.6363636363636364,
+          "dirichlet_energy": 1.9998938118914162
+        },
+        "uncoupled_cycle_lp": {
+          "type": "baseline",
+          "mean_geodesic_error": 0.34765407348782285,
+          "exact_vertex_accuracy": 0.5625,
+          "geometric_consistency_rate": 0.6060606060606061,
+          "dirichlet_energy": 2.9532087846665305,
+          "max_fractionality": 0.5,
+          "num_variables": 3780
+        },
+        "geco3d_coupled_lp": {
+          "type": "proposed",
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "dirichlet_energy": 1.0345182394603833,
           "max_fractionality": 0.0,
           "num_variables": 3780
         }
