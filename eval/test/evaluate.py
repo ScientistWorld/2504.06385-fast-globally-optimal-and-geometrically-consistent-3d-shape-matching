@@ -54,6 +54,42 @@ def consistency_rate(
     return ok / total if total else 1.0
 
 
+def unique_target_fraction(mapping: np.ndarray, source_mask: np.ndarray) -> float:
+    selected = mapping[source_mask]
+    if selected.size == 0:
+        return 1.0
+    return float(np.unique(selected).size / selected.size)
+
+
+def face_orientation_consistency_rate(
+    mapping: np.ndarray,
+    target_faces: np.ndarray,
+    source_faces: np.ndarray,
+    source_mask: np.ndarray,
+) -> float:
+    oriented_faces: set[tuple[int, int, int]] = set()
+    for a, b, c in target_faces:
+        face = (int(a), int(b), int(c))
+        oriented_faces.update(
+            {
+                face,
+                (face[1], face[2], face[0]),
+                (face[2], face[0], face[1]),
+            }
+        )
+
+    ok = 0
+    total = 0
+    for a, b, c in source_faces:
+        if not (source_mask[a] and source_mask[b] and source_mask[c]):
+            continue
+        total += 1
+        mapped_face = (int(mapping[a]), int(mapping[b]), int(mapping[c]))
+        if mapped_face in oriented_faces:
+            ok += 1
+    return ok / total if total else 1.0
+
+
 def dirichlet_energy(
     mapping: np.ndarray,
     source_vertices: np.ndarray,
@@ -110,6 +146,12 @@ def evaluate_artifact(path: Path, pair_path: str) -> tuple[str, dict[str, float 
         "geometric_consistency_rate": float(
             consistency_rate(mapping, pair.target_faces, pair.source_faces, source_mask)
         ),
+        "face_orientation_consistency_rate": float(
+            face_orientation_consistency_rate(
+                mapping, pair.target_faces, pair.source_faces, source_mask
+            )
+        ),
+        "unique_target_fraction": unique_target_fraction(mapping, source_mask),
         "dirichlet_energy": dirichlet_energy(
             mapping,
             pair.source_vertices,
@@ -182,7 +224,7 @@ def build_scores(outputs: Path, data_path: str, methods_from: Path) -> dict:
                 f"Missing held-out scores for train-scored experiments: {missing_exps}"
             )
 
-    return {"experiments": experiments}
+    return {"_slice": "test", "experiments": experiments}
 
 
 def main() -> None:

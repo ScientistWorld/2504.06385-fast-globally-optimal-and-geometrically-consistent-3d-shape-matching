@@ -5,11 +5,11 @@
       "weight": 0.30,
       "primary_metric": "FAUST",
       "metrics": {
-        "FAUST": {"higher_is_better": false, "coefficient": -1.0},
-        "SMAL": {"higher_is_better": false, "coefficient": -1.0},
-        "DT4D_Intra": {"higher_is_better": false, "coefficient": -1.0},
-        "DT4D_Inter": {"higher_is_better": false, "coefficient": -1.0},
-        "BeCoS": {"higher_is_better": false, "coefficient": -1.0}
+        "FAUST": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on FAUST."},
+        "SMAL": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on SMAL."},
+        "DT4D_Intra": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on intra-category DT4D."},
+        "DT4D_Inter": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on inter-category DT4D."},
+        "BeCoS": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on BeCoS."}
       },
       "results": {
         "ULRSSM": {"type": "baseline", "FAUST": 0.031, "SMAL": 0.048, "DT4D_Intra": 0.033, "DT4D_Inter": 0.041, "BeCoS": 0.057},
@@ -22,11 +22,11 @@
       "weight": 0.20,
       "primary_metric": "FAUST",
       "metrics": {
-        "FAUST": {"higher_is_better": false, "coefficient": -1.0},
-        "SMAL": {"higher_is_better": false, "coefficient": -1.0},
-        "DT4D_Intra": {"higher_is_better": false, "coefficient": -1.0},
-        "DT4D_Inter": {"higher_is_better": false, "coefficient": -1.0},
-        "BeCoS": {"higher_is_better": false, "coefficient": -1.0}
+        "FAUST": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean Dirichlet energy of the induced correspondence on FAUST."},
+        "SMAL": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean Dirichlet energy of the induced correspondence on SMAL."},
+        "DT4D_Intra": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean Dirichlet energy of the induced correspondence on intra-category DT4D."},
+        "DT4D_Inter": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean Dirichlet energy of the induced correspondence on inter-category DT4D."},
+        "BeCoS": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean Dirichlet energy of the induced correspondence on BeCoS."}
       },
       "results": {
         "ULRSSM": {"type": "baseline", "FAUST": 2.1, "SMAL": 2.6, "DT4D_Intra": 3.4, "DT4D_Inter": 2.6, "BeCoS": 4.1},
@@ -39,8 +39,8 @@
       "weight": 0.10,
       "primary_metric": "mean_geodesic_error",
       "metrics": {
-        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0},
-        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5}
+        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on the partial-to-full benchmark."},
+        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5, "description": "Smoothness of the induced partial-to-full correspondence."}
       },
       "results": {
         "ULRSSM": {"type": "baseline", "mean_geodesic_error": 0.071, "dirichlet_energy": 1.262},
@@ -53,12 +53,14 @@
       "weight": 0.20,
       "primary_metric": "mean_geodesic_error",
       "metrics": {
-        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0},
-        "exact_vertex_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.7},
-        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5},
-        "max_fractionality": {"higher_is_better": false, "coefficient": -0.2},
-        "num_variables": {"higher_is_better": false, "coefficient": -0.05}
+        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic distance between predicted and ground-truth vertex correspondences."},
+        "exact_vertex_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of source vertices mapped to the exact ground-truth target vertex."},
+        "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.7, "description": "Fraction of source mesh edges whose mapped endpoints remain adjacent or identical in the target mesh."},
+        "face_orientation_consistency_rate": {"higher_is_better": true, "coefficient": 0.35, "description": "Fraction of fully evaluated source triangles mapped to consistently oriented target triangles."},
+        "unique_target_fraction": {"higher_is_better": true, "coefficient": 0.25, "description": "Fraction of evaluated source vertices that map to distinct target vertices, penalizing collapsed correspondences."},
+        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5, "description": "Average edge stretch energy induced by the correspondence."},
+        "max_fractionality": {"higher_is_better": false, "coefficient": -0.2, "description": "Maximum LP relaxation fractionality reported by methods that expose solver diagnostics."},
+        "num_variables": {"higher_is_better": false, "coefficient": -0.05, "description": "Number of optimization variables reported by methods that expose problem-size diagnostics."}
       },
       "results": {
         "nearest_feature": {
@@ -93,12 +95,14 @@
       "weight": 0.20,
       "primary_metric": "mean_geodesic_error",
       "metrics": {
-        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0},
-        "exact_vertex_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.7},
-        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5},
-        "max_fractionality": {"higher_is_better": false, "coefficient": -0.2},
-        "num_variables": {"higher_is_better": false, "coefficient": -0.05}
+        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic distance between predicted and ground-truth vertex correspondences."},
+        "exact_vertex_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of source vertices mapped to the exact ground-truth target vertex."},
+        "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.7, "description": "Fraction of source mesh edges whose mapped endpoints remain adjacent or identical in the target mesh."},
+        "face_orientation_consistency_rate": {"higher_is_better": true, "coefficient": 0.35, "description": "Fraction of fully evaluated source triangles mapped to consistently oriented target triangles."},
+        "unique_target_fraction": {"higher_is_better": true, "coefficient": 0.25, "description": "Fraction of evaluated source vertices that map to distinct target vertices, penalizing collapsed correspondences."},
+        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5, "description": "Average edge stretch energy induced by the correspondence."},
+        "max_fractionality": {"higher_is_better": false, "coefficient": -0.2, "description": "Maximum LP relaxation fractionality reported by methods that expose solver diagnostics."},
+        "num_variables": {"higher_is_better": false, "coefficient": -0.05, "description": "Number of optimization variables reported by methods that expose problem-size diagnostics."}
       },
       "results": {
         "nearest_feature": {
