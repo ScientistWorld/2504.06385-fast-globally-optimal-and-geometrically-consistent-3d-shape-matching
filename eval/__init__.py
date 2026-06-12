@@ -1,1 +1,1 @@
-"""Evaluation package for the GeCo3D reproduction."""
+"""Evaluation package for dense shape-matching artifacts."""

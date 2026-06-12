@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU test job to rerun reproduce.sh plus train/test scoring after aligning split geometric-consistency metrics with the main evaluator."
+notes: "CPU test job to regenerate permuted-label synthetic fixtures, rerun reproduce.sh, and refresh main/train/test scores."

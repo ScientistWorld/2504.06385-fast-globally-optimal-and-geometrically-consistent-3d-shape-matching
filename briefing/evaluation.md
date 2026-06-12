@@ -8,7 +8,7 @@ Dirichlet energy measures how much the predicted map stretches mesh edges on ave
 
 Geometric consistency rate is the fraction of source mesh edges whose endpoints map to the same or adjacent target vertices. Higher is better.
 
-Exact vertex accuracy is reported for the synthetic benchmark because its source and target meshes share vertex indexing. Higher is better.
+Exact vertex accuracy is reported for the synthetic benchmark because each source vertex has a known target vertex. Higher is better.
 
 Methods may optionally report solver diagnostics such as relaxation fractionality and problem size. These are treated as constraints when present so that improvements do not come only from easier or less discrete optimization problems.
 

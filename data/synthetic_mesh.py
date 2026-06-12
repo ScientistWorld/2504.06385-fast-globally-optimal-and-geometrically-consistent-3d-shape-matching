@@ -1,4 +1,4 @@
-"""Small mesh fixtures for GeCo3D reproduction experiments.
+"""Small mesh fixtures for dense shape-matching experiments.
 
 The paper evaluates on remeshed shape datasets. For a portable benchmark we use
 tracked synthetic triangular surfaces with known vertex correspondences. The
@@ -16,8 +16,12 @@ from typing import Iterable
 
 import numpy as np
 
-GENERATOR_VERSION = 3
+GENERATOR_VERSION = 4
 MANAGED_SYNTHETIC_STEMS = {"synthetic_grid_pair", "synthetic_twist_pair"}
+TARGET_VERTEX_ORDER = np.asarray(
+    [5, 0, 12, 3, 8, 1, 10, 7, 4, 6, 14, 11, 2, 9, 13, 15],
+    dtype=int,
+)
 
 
 @dataclass(frozen=True)
@@ -112,6 +116,24 @@ def _corrupt_features(features: np.ndarray, pairs: Iterable[tuple[int, int]], de
     return out
 
 
+def _permute_target(
+    vertices: np.ndarray,
+    faces: np.ndarray,
+    features: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Relabel target vertices so vertex index alone is not a valid matcher."""
+    if len(vertices) != len(TARGET_VERTEX_ORDER):
+        raise ValueError("TARGET_VERTEX_ORDER must match the synthetic mesh size")
+    inverse = np.empty_like(TARGET_VERTEX_ORDER)
+    inverse[TARGET_VERTEX_ORDER] = np.arange(len(TARGET_VERTEX_ORDER))
+    return (
+        vertices[TARGET_VERTEX_ORDER],
+        inverse[faces],
+        features[TARGET_VERTEX_ORDER],
+        inverse,
+    )
+
+
 def make_pair(name: str = "grid_deformed") -> MeshPair:
     src_v, faces = grid_mesh(3, 3)
     tgt_v = src_v.copy()
@@ -136,17 +158,18 @@ def make_pair(name: str = "grid_deformed") -> MeshPair:
         raise ValueError(f"Unknown synthetic mesh pair: {name}")
     src_f = _features(src_v)
     tgt_f = _corrupt_features(_features(src_v), corrupt_pairs, delta)
-    # Deterministic local descriptor corruption makes nearest-neighbour matching
-    # imperfect while preserving enough signal for the geometric LP.
+    tgt_v, tgt_faces, tgt_f, gt_map = _permute_target(tgt_v, faces, tgt_f)
+    # Deterministic local descriptor corruption plus non-identity target labels
+    # make descriptor-only and index-only shortcuts imperfect.
     return MeshPair(
         name=name,
         source_vertices=src_v,
         source_faces=faces,
         target_vertices=tgt_v,
-        target_faces=faces.copy(),
+        target_faces=tgt_faces,
         source_features=src_f,
         target_features=tgt_f,
-        gt_map=np.arange(len(src_v), dtype=int),
+        gt_map=gt_map,
     )
 
 
