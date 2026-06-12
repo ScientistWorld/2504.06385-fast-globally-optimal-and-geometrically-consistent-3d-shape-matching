@@ -25,6 +25,32 @@
           "num_variables": 3780
         }
       }
+    },
+    "synthetic_twist_shape_matching": {
+      "results": {
+        "geco3d_coupled_lp": {
+          "mean_geodesic_error": 0.7078074835814009,
+          "exact_vertex_accuracy": 0.125,
+          "geometric_consistency_rate": 1.0,
+          "dirichlet_energy": 1.0087763302875121,
+          "max_fractionality": 0.0,
+          "num_variables": 3780
+        },
+        "nearest_feature": {
+          "mean_geodesic_error": 0.2662878619704057,
+          "exact_vertex_accuracy": 0.625,
+          "geometric_consistency_rate": 0.6666666666666666,
+          "dirichlet_energy": 2.508597564620357
+        },
+        "uncoupled_cycle_lp": {
+          "mean_geodesic_error": 0.3746540206233329,
+          "exact_vertex_accuracy": 0.5625,
+          "geometric_consistency_rate": 0.6060606060606061,
+          "dirichlet_energy": 3.015514479942155,
+          "max_fractionality": 0.0,
+          "num_variables": 3780
+        }
+      }
     }
   }
 }
