@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Fixed fresh-clone packaging: download.sh no longer fails without numpy, and data/downloads/.gitkeep is tracked."
+notes: "Verify final scripts/run.sh regenerates artifacts via scripts/reproduce.sh before train/test evaluation."
