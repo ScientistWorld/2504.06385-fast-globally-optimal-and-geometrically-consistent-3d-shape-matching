@@ -17,4 +17,5 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python baseline/nearest_feature.py --data data/synthetic_grid_pair.npz --output outputs/nearest_feature.json
+bash scripts/evaluate.sh

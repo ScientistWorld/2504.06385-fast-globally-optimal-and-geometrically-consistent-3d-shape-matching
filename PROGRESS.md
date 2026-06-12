@@ -2,36 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+The workspace now contains a small-scale implementation of the paper's GeCo3D LP formulation. It builds product-graph variables for triangle surface cycles, enforces product-graph flow conservation, injectivity of source cycle edge assignments, and coupling of opposite source edges, then solves the LP relaxation with SciPy HiGHS.
+
+The evaluation pipeline is separated from the method and reads JSON artifacts from `outputs/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduction job has completed yet. A CPU smoke/reproduction job is prepared in `scripts/run.sh`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run `scripts/reproduce.sh` in the compute container, inspect `scoring/scores.json`, and determine whether the coupled LP improves correspondence/geometric consistency over the descriptor-only and uncoupled baselines.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The paper uses Gurobi and real remeshed shape datasets. This portable environment uses SciPy's LP solver and a small synthetic mesh benchmark to avoid licensing and large/gated data dependencies for the first reproducible core-claim test.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- **Datasets:** The paper evaluates on FAUST, SMAL, DT4D-H, BeCoS, and SHREC'16. This reproduction starts with a tracked synthetic triangular mesh pair with known correspondence because the original datasets and feature pipelines are large and/or involve external benchmark assets. The task remains nontrivial through descriptor ambiguity and geometric-consistency constraints.
+- **Solver:** The paper uses Gurobi 10. This reproduction uses SciPy HiGHS for the same LP relaxation because Gurobi licensing is not guaranteed in the benchmark container.
+- **Scale:** The paper uses meshes decimated to hundreds or thousands of triangles. This reproduction initially uses an 18-face mesh so the full coupled product-graph LP can be solved quickly in a CPU job.

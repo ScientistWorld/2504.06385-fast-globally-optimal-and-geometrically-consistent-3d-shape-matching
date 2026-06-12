@@ -10,5 +10,7 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+mkdir -p outputs
+python method/geco_lp.py --data data/synthetic_grid_pair.npz --output outputs/geco3d_coupled_lp.json
+python method/geco_lp.py --data data/synthetic_grid_pair.npz --output outputs/uncoupled_cycle_lp.json --uncoupled
+bash scripts/evaluate.sh

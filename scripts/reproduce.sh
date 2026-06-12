@@ -18,7 +18,10 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+rm -rf outputs
+mkdir -p outputs
+python -c "from data.synthetic_mesh import ensure_default_dataset; ensure_default_dataset('data/synthetic_grid_pair.npz')"
+python baseline/nearest_feature.py --data data/synthetic_grid_pair.npz --output outputs/nearest_feature.json
+python method/geco_lp.py --data data/synthetic_grid_pair.npz --output outputs/geco3d_coupled_lp.json
+python method/geco_lp.py --data data/synthetic_grid_pair.npz --output outputs/uncoupled_cycle_lp.json --uncoupled
+bash scripts/evaluate.sh

@@ -1,0 +1,163 @@
+"""Small mesh fixtures for GeCo3D reproduction experiments.
+
+The paper evaluates on remeshed shape datasets. For a portable benchmark we use
+tracked synthetic triangular surfaces with known vertex correspondences. The
+meshes are small enough for an LP solver smoke test but still contain multiple
+adjacent triangles, boundary edges, ambiguous features, and nontrivial topology
+for geometric-consistency checks.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+from typing import Iterable
+
+import numpy as np
+
+
+@dataclass(frozen=True)
+class MeshPair:
+    name: str
+    source_vertices: np.ndarray
+    source_faces: np.ndarray
+    target_vertices: np.ndarray
+    target_faces: np.ndarray
+    source_features: np.ndarray
+    target_features: np.ndarray
+    gt_map: np.ndarray
+
+
+def grid_mesh(nx: int = 3, ny: int = 3) -> tuple[np.ndarray, np.ndarray]:
+    """Return a triangulated rectangular grid with consistently oriented faces."""
+    vertices = []
+    for j in range(ny + 1):
+        for i in range(nx + 1):
+            x = i / nx
+            y = j / ny
+            z = 0.04 * math.sin(math.pi * x) * math.sin(math.pi * y)
+            vertices.append((x, y, z))
+    faces = []
+    for j in range(ny):
+        for i in range(nx):
+            v00 = j * (nx + 1) + i
+            v10 = v00 + 1
+            v01 = v00 + (nx + 1)
+            v11 = v01 + 1
+            faces.append((v00, v10, v11))
+            faces.append((v00, v11, v01))
+    return np.asarray(vertices, dtype=float), np.asarray(faces, dtype=int)
+
+
+def directed_edges_from_faces(faces: np.ndarray) -> list[tuple[int, int]]:
+    edges: list[tuple[int, int]] = []
+    for a, b, c in faces:
+        edges.extend([(int(a), int(b)), (int(b), int(c)), (int(c), int(a))])
+    return edges
+
+
+def undirected_edges(faces: np.ndarray) -> list[tuple[int, int]]:
+    return sorted({tuple(sorted(e)) for e in directed_edges_from_faces(faces)})
+
+
+def mesh_area(vertices: np.ndarray, faces: np.ndarray) -> float:
+    area = 0.0
+    for a, b, c in faces:
+        area += 0.5 * np.linalg.norm(
+            np.cross(vertices[b] - vertices[a], vertices[c] - vertices[a])
+        )
+    return float(area)
+
+
+def graph_distances(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
+    """All-pairs shortest path distances on mesh edges."""
+    n = len(vertices)
+    dist = np.full((n, n), np.inf, dtype=float)
+    np.fill_diagonal(dist, 0.0)
+    for u, v in undirected_edges(faces):
+        w = float(np.linalg.norm(vertices[u] - vertices[v]))
+        dist[u, v] = min(dist[u, v], w)
+        dist[v, u] = min(dist[v, u], w)
+    for k in range(n):
+        dist = np.minimum(dist, dist[:, [k]] + dist[[k], :])
+    return dist
+
+
+def _features(vertices: np.ndarray) -> np.ndarray:
+    """Descriptor with deliberate repeated/near-repeated local ambiguity."""
+    x = vertices[:, 0]
+    y = vertices[:, 1]
+    z = vertices[:, 2]
+    radial = np.sqrt((x - 0.5) ** 2 + (y - 0.5) ** 2)
+    checker = ((np.round(x * 3) + np.round(y * 3)) % 2) * 0.08
+    return np.stack(
+        [
+            radial + checker,
+            np.sin(2 * math.pi * x) * 0.25,
+            np.cos(2 * math.pi * y) * 0.25,
+            z,
+        ],
+        axis=1,
+    )
+
+
+def make_pair(name: str = "grid_deformed") -> MeshPair:
+    src_v, faces = grid_mesh(3, 3)
+    tgt_v = src_v.copy()
+    x = tgt_v[:, 0]
+    y = tgt_v[:, 1]
+    tgt_v[:, 0] = x + 0.08 * np.sin(math.pi * y) * np.sin(2 * math.pi * x)
+    tgt_v[:, 1] = y + 0.06 * np.sin(math.pi * x) * np.cos(math.pi * y)
+    tgt_v[:, 2] = 0.12 * np.sin(math.pi * x) * np.sin(math.pi * y)
+    src_f = _features(src_v)
+    tgt_f = _features(src_v)
+    # Deterministic local descriptor corruption makes nearest-neighbour matching
+    # imperfect while preserving enough signal for the geometric LP.
+    for i in (5, 6, 9, 10):
+        tgt_f[i] = tgt_f[15 - i] + np.array([0.015, -0.01, 0.01, 0.0])
+    return MeshPair(
+        name=name,
+        source_vertices=src_v,
+        source_faces=faces,
+        target_vertices=tgt_v,
+        target_faces=faces.copy(),
+        source_features=src_f,
+        target_features=tgt_f,
+        gt_map=np.arange(len(src_v), dtype=int),
+    )
+
+
+def save_pair(path: str, pair: MeshPair | None = None) -> None:
+    pair = pair or make_pair()
+    np.savez(
+        path,
+        name=pair.name,
+        source_vertices=pair.source_vertices,
+        source_faces=pair.source_faces,
+        target_vertices=pair.target_vertices,
+        target_faces=pair.target_faces,
+        source_features=pair.source_features,
+        target_features=pair.target_features,
+        gt_map=pair.gt_map,
+    )
+
+
+def load_pair(path: str) -> MeshPair:
+    data = np.load(path, allow_pickle=False)
+    return MeshPair(
+        name=str(data["name"]),
+        source_vertices=data["source_vertices"],
+        source_faces=data["source_faces"],
+        target_vertices=data["target_vertices"],
+        target_faces=data["target_faces"],
+        source_features=data["source_features"],
+        target_features=data["target_features"],
+        gt_map=data["gt_map"],
+    )
+
+
+def ensure_default_dataset(path: str = "data/synthetic_grid_pair.npz") -> None:
+    import os
+
+    if not os.path.exists(path):
+        save_pair(path)

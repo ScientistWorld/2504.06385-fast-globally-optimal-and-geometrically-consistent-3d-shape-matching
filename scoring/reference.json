@@ -1,0 +1,52 @@
+{
+  "experiments": {
+    "paper_full_shape_matching_geodesic": {
+      "description": "Paper Table 3: mean normalized geodesic error on full-to-full 3D shape matching datasets.",
+      "weight": 0.45,
+      "primary_metric": "FAUST",
+      "metrics": {
+        "FAUST": {"higher_is_better": false, "coefficient": -1.0},
+        "SMAL": {"higher_is_better": false, "coefficient": -1.0},
+        "DT4D_Intra": {"higher_is_better": false, "coefficient": -1.0},
+        "DT4D_Inter": {"higher_is_better": false, "coefficient": -1.0},
+        "BeCoS": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "ULRSSM": {"type": "baseline", "FAUST": 0.031, "SMAL": 0.048, "DT4D_Intra": 0.033, "DT4D_Inter": 0.041, "BeCoS": 0.057},
+        "SpiderMatch": {"type": "baseline", "FAUST": 0.029, "SMAL": 0.044, "DT4D_Intra": 0.027, "DT4D_Inter": 0.041, "BeCoS": 0.057},
+        "geco3d": {"type": "proposed", "FAUST": 0.027, "SMAL": 0.044, "DT4D_Intra": 0.024, "DT4D_Inter": 0.039, "BeCoS": 0.056}
+      }
+    },
+    "paper_full_shape_matching_smoothness": {
+      "description": "Paper Table 4: mean Dirichlet energy on full-to-full 3D shape matching datasets.",
+      "weight": 0.35,
+      "primary_metric": "FAUST",
+      "metrics": {
+        "FAUST": {"higher_is_better": false, "coefficient": -1.0},
+        "SMAL": {"higher_is_better": false, "coefficient": -1.0},
+        "DT4D_Intra": {"higher_is_better": false, "coefficient": -1.0},
+        "DT4D_Inter": {"higher_is_better": false, "coefficient": -1.0},
+        "BeCoS": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "ULRSSM": {"type": "baseline", "FAUST": 2.1, "SMAL": 2.6, "DT4D_Intra": 3.4, "DT4D_Inter": 2.6, "BeCoS": 4.1},
+        "SpiderMatch": {"type": "baseline", "FAUST": 1.7, "SMAL": 1.8, "DT4D_Intra": 1.7, "DT4D_Inter": 2.1, "BeCoS": 0.81},
+        "geco3d": {"type": "proposed", "FAUST": 0.46, "SMAL": 0.53, "DT4D_Intra": 0.48, "DT4D_Inter": 0.62, "BeCoS": 0.77}
+      }
+    },
+    "paper_partial_to_full_shape_matching": {
+      "description": "Paper supplementary Table 7: partial-to-full SHREC'16 cuts benchmark.",
+      "weight": 0.20,
+      "primary_metric": "mean_geodesic_error",
+      "metrics": {
+        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0},
+        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "ULRSSM": {"type": "baseline", "mean_geodesic_error": 0.071, "dirichlet_energy": 1.262},
+        "SpiderMatch": {"type": "baseline", "mean_geodesic_error": 0.066, "dirichlet_energy": 0.613},
+        "geco3d": {"type": "proposed", "mean_geodesic_error": 0.062, "dirichlet_energy": 0.444}
+      }
+    }
+  }
+}
