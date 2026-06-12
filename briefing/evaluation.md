@@ -10,11 +10,11 @@ Geometric consistency rate is the fraction of source mesh edges whose endpoints 
 
 Exact vertex accuracy is reported for the synthetic benchmark because its source and target meshes share vertex indexing. Higher is better.
 
-For LP-based methods, maximum fractionality reports how far the relaxed solution is from an integral 0/1 solution. Lower is better; zero indicates a tight LP relaxation.
+Methods may optionally report solver diagnostics such as relaxation fractionality and problem size. These are treated as constraints when present so that improvements do not come only from easier or less discrete optimization problems.
 
 ## Baselines and Targets
 
-The paper reports full-shape matching results on FAUST, SMAL, DT4D-H, and BeCoS, plus partial-to-full SHREC'16 results. The portable reproduction uses fixed synthetic mesh pairs with known correspondences and compares against a descriptor-only nearest-neighbor baseline plus an uncoupled cycle LP ablation.
+The paper reports full-shape matching results on FAUST, SMAL, DT4D-H, and BeCoS, plus partial-to-full SHREC'16 results. The portable benchmark uses fixed synthetic mesh pairs with known correspondences and includes simple comparison artifacts to check that the evaluation distinguishes descriptor quality from neighborhood preservation.
 
 ## Evaluation Protocol
 

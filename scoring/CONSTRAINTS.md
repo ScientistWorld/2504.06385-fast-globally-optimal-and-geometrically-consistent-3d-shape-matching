@@ -14,7 +14,7 @@ Report full-to-full vertex correspondences from the source mesh to the target me
 
 ## Resource Scale
 
-Keep the benchmark mesh resolution fixed for standard comparison. If an LP or graph formulation is used, report its problem size through `num_variables` when available so that improvements are not achieved only by changing the solved instance.
+Keep the benchmark mesh resolution fixed for standard comparison. If an optimization or graph formulation is used, report its problem size through `num_variables` when available so that improvements are not achieved only by changing the solved instance.
 
 ## Compliance Checklist
 
@@ -23,4 +23,4 @@ Keep the benchmark mesh resolution fixed for standard comparison. If an LP or gr
 - [ ] Does not modify evaluation code or ground-truth labels
 - [ ] Writes a `vertex_map` artifact in `outputs/`
 - [ ] Runs `scripts/evaluate.sh` to produce `scoring/scores.json`
-- [ ] Reports LP/problem size when applicable
+- [ ] Reports solver/problem size when applicable

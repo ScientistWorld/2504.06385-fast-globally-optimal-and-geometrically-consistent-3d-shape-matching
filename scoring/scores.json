@@ -6,6 +6,7 @@
           "mean_geodesic_error": 0.0,
           "exact_vertex_accuracy": 1.0,
           "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
           "dirichlet_energy": 0.9964212020049392,
           "max_fractionality": 0.0,
           "num_variables": 3780
@@ -14,12 +15,14 @@
           "mean_geodesic_error": 0.08479711859117581,
           "exact_vertex_accuracy": 0.75,
           "geometric_consistency_rate": 0.6363636363636364,
+          "face_orientation_consistency_rate": 0.16666666666666666,
           "dirichlet_energy": 1.6500315380003032
         },
         "uncoupled_cycle_lp": {
           "mean_geodesic_error": 0.3205432732439434,
           "exact_vertex_accuracy": 0.5625,
           "geometric_consistency_rate": 0.6060606060606061,
+          "face_orientation_consistency_rate": 0.2222222222222222,
           "dirichlet_energy": 2.6768826541039075,
           "max_fractionality": 0.5,
           "num_variables": 3780
@@ -32,6 +35,7 @@
           "mean_geodesic_error": 0.0,
           "exact_vertex_accuracy": 1.0,
           "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
           "dirichlet_energy": 1.0345182394603833,
           "max_fractionality": 0.0,
           "num_variables": 3780
@@ -40,12 +44,14 @@
           "mean_geodesic_error": 0.11534202293915977,
           "exact_vertex_accuracy": 0.75,
           "geometric_consistency_rate": 0.6363636363636364,
+          "face_orientation_consistency_rate": 0.16666666666666666,
           "dirichlet_energy": 1.9998938118914162
         },
         "uncoupled_cycle_lp": {
           "mean_geodesic_error": 0.34765407348782285,
           "exact_vertex_accuracy": 0.5625,
           "geometric_consistency_rate": 0.6060606060606061,
+          "face_orientation_consistency_rate": 0.2222222222222222,
           "dirichlet_energy": 2.9532087846665305,
           "max_fractionality": 0.5,
           "num_variables": 3780

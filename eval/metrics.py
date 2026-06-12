@@ -54,6 +54,30 @@ def _dirichlet_energy(
     return float(np.mean(vals))
 
 
+def _face_orientation_consistency_rate(
+    mapping: np.ndarray, target_faces: np.ndarray, source_faces: np.ndarray
+) -> float:
+    oriented_faces: set[tuple[int, int, int]] = set()
+    for a, b, c in target_faces:
+        face = (int(a), int(b), int(c))
+        oriented_faces.update(
+            {
+                face,
+                (face[1], face[2], face[0]),
+                (face[2], face[0], face[1]),
+            }
+        )
+
+    ok = 0
+    total = 0
+    for a, b, c in source_faces:
+        total += 1
+        mapped_face = (int(mapping[a]), int(mapping[b]), int(mapping[c]))
+        if mapped_face in oriented_faces:
+            ok += 1
+    return ok / total if total else 1.0
+
+
 def evaluate_artifact(path: Path, pair_path: str) -> tuple[str, dict]:
     pair = load_pair(pair_path)
     artifact = json.loads(path.read_text())
@@ -68,6 +92,9 @@ def evaluate_artifact(path: Path, pair_path: str) -> tuple[str, dict]:
         "exact_vertex_accuracy": float(np.mean(exact)),
         "geometric_consistency_rate": float(
             _consistency_rate(mapping, pair.target_faces, pair.source_faces)
+        ),
+        "face_orientation_consistency_rate": float(
+            _face_orientation_consistency_rate(mapping, pair.target_faces, pair.source_faces)
         ),
         "dirichlet_energy": _dirichlet_energy(
             mapping, pair.source_vertices, pair.source_faces, pair.target_vertices

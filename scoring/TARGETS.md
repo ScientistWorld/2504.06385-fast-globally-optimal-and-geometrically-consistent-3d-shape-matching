@@ -28,16 +28,16 @@ Tests whether the correspondence induces a smooth low-stretch deformation of mes
 - **Metric:** `dirichlet_energy` (lower is better)
 - **Run:** included in `bash scripts/evaluate.sh`
 
-## Constraint: relaxation_tightness
+## Optional Constraint: relaxation_tightness
 
-Tests whether LP-based submissions produce a near-integral relaxed solution on the benchmark instance.
+Tests whether submissions that expose a relaxed discrete solution produce a near-integral assignment on the benchmark instance.
 
 - **Metric:** `max_fractionality` (lower is better)
-- **Run:** included in `bash scripts/evaluate.sh` when the method artifact reports LP fractionality
+- **Run:** included in `bash scripts/evaluate.sh` when the method artifact reports fractionality
 
 ## Resource Constraint: problem_size
 
 Tracks whether improvements come from solving the fixed benchmark rather than changing its scale.
 
 - **Metric:** `num_variables` (lower is better when comparable)
-- **Run:** included in `bash scripts/evaluate.sh` when the method artifact reports LP size
+- **Run:** included in `bash scripts/evaluate.sh` when the method artifact reports problem size
