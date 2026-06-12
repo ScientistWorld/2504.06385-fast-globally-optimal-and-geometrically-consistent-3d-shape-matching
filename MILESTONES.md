@@ -20,4 +20,4 @@
 - Descriptor nearest-neighbour and uncoupled cycle-LP baselines were worse on both correspondence accuracy and geometric consistency, supporting the paper's central claim in the scaled setting.
 
 ## Stop Justification
-- Stopping at `core_claim`: the packaged CPU reproduction job completed successfully and validates the paper's central claim on the scaled synthetic benchmark. Higher milestones would require adding additional mesh pairs or real benchmark datasets beyond the current portable core-claim environment.
+- Completed at milestone `core_claim`.
