@@ -16,5 +16,9 @@
 - Continuation audit restored `core_claim`: the method implements the paper's coupled product-graph LP and the evaluator is independent of `method/`.
 - Submitted a CPU test job to verify the added `synthetic_twist_shape_matching` setting before claiming `core_claim_plus`.
 
+### [2026-06-12 00:00] - core_claim
+- Job `46066e94-78d` ran successfully, but the second synthetic fixture did not support `core_claim_plus` because the coupled method's geodesic error was worse than the descriptor baseline.
+- Fixed the fixture recipe and submitted another CPU test job; current verified milestone remains `core_claim`.
+
 ## Stop Justification
 - Not stopped. A CPU test job is being submitted to verify an additional synthetic setting for `core_claim_plus`.

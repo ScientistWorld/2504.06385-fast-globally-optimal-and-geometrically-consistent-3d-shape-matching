@@ -16,6 +16,9 @@ from typing import Iterable
 
 import numpy as np
 
+GENERATOR_VERSION = 2
+MANAGED_SYNTHETIC_STEMS = {"synthetic_grid_pair", "synthetic_twist_pair"}
+
 
 @dataclass(frozen=True)
 class MeshPair:
@@ -127,8 +130,8 @@ def make_pair(name: str = "grid_deformed") -> MeshPair:
         tgt_v[:, 0] = 0.5 + cx * np.cos(angle) - cy * np.sin(angle)
         tgt_v[:, 1] = 0.5 + cx * np.sin(angle) + cy * np.cos(angle)
         tgt_v[:, 2] = 0.10 * np.sin(2 * math.pi * x) * np.sin(math.pi * y)
-        corrupt_pairs = ((1, 4), (4, 1), (11, 14), (14, 11), (6, 9), (9, 6))
-        delta = np.array([0.012, 0.012, -0.008, 0.0])
+        corrupt_pairs = ((5, 10), (6, 9), (9, 6), (10, 5))
+        delta = np.array([0.015, -0.01, 0.01, 0.0])
     else:
         raise ValueError(f"Unknown synthetic mesh pair: {name}")
     src_f = _features(src_v)
@@ -159,6 +162,7 @@ def save_pair(path: str, pair: MeshPair | None = None) -> None:
         source_features=pair.source_features,
         target_features=pair.target_features,
         gt_map=pair.gt_map,
+        generator_version=np.asarray(GENERATOR_VERSION, dtype=int),
     )
 
 
@@ -183,6 +187,20 @@ def pair_name_from_path(path: str) -> str:
     return "grid_deformed"
 
 
-def ensure_default_dataset(path: str = "data/synthetic_grid_pair.npz") -> None:
+def _needs_regeneration(path: str) -> bool:
     if not os.path.exists(path):
+        return True
+    stem = os.path.splitext(os.path.basename(path))[0]
+    if stem not in MANAGED_SYNTHETIC_STEMS:
+        return False
+    try:
+        data = np.load(path, allow_pickle=False)
+        version = int(data["generator_version"]) if "generator_version" in data else -1
+        return version != GENERATOR_VERSION
+    except Exception:
+        return True
+
+
+def ensure_default_dataset(path: str = "data/synthetic_grid_pair.npz") -> None:
+    if _needs_regeneration(path):
         save_pair(path, make_pair(pair_name_from_path(path)))

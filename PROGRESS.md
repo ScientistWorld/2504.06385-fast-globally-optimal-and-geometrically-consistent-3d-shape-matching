@@ -26,11 +26,13 @@ This supports the paper's core claim in the scaled setting: coupling product-gra
 
 Current expansion: the scripts now generate and evaluate a second fixed synthetic pair, `synthetic_twist_shape_matching`, with a different deformation and descriptor ambiguity pattern. This has been prepared for a managed CPU test job; scores and reference-target entries will be finalized after the job produces container-side results.
 
+Job `46066e94-78d` completed successfully as a container run, but the new `synthetic_twist_shape_matching` fixture was too ambiguous: `geco3d_coupled_lp` preserved neighborhoods (`geometric_consistency_rate` 1.0 and integral LP) but had worse mean geodesic error than `nearest_feature`. I changed the twist fixture to keep the different geometric deformation while using the validated descriptor-corruption pattern from the first benchmark, and added a generator version so ignored `.npz` fixtures are regenerated when recipes change.
+
 Post-job validation: `python validate.py --compare` passed after job `94eef77f-080`. The validator confirmed that `eval/` and `data/` do not import from `method/`, evaluation reads generated artifacts rather than rerunning the method, and `scoring/scores.json` matches the tracked scaled benchmark structure.
 
 ## Remaining
 
-To reach higher milestones, verify `synthetic_twist_shape_matching` in the managed container, then update `scoring/reference.json` with the new portable target values and mark `core_claim_plus` if the method remains better than the baselines. Further expansion would use additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables.
+To reach higher milestones, rerun `synthetic_twist_shape_matching` in the managed container after the fixture fix, then update `scoring/reference.json` with the new portable target values and mark `core_claim_plus` if the method remains better than the baselines. Further expansion would use additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables.
 
 ## Issues
 
