@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Rerun CPU reproduction after fixing the second synthetic fixture recipe and adding generator-version refresh for managed data files."
+notes: "Rerun CPU reproduction after restoring sequential descriptor corruption and bumping the managed synthetic fixture version."
