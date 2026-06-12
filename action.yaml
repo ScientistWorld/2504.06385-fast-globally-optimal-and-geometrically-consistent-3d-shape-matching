@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim
-notes: "Managed CPU job 94eef77f-080 completed successfully; scripts/run.sh reran the packaged GeCo3D reproduction, regenerated scores, and python validate.py --compare passed. Core claim reproduced on the scaled synthetic benchmark."
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
