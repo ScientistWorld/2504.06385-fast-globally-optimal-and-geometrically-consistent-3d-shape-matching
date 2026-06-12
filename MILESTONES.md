@@ -29,4 +29,4 @@
 - `geco3d_coupled_lp` achieved zero mean geodesic error, exact geometric consistency, and integral LP solutions on both `synthetic_full_shape_matching` and `synthetic_twist_shape_matching`, while descriptor-only and uncoupled baselines remained worse.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`. The central LP-coupling claim is reproduced on two portable synthetic settings; reproducing most paper tables would require packaging the original shape datasets, feature stack, and Gurobi-scale solves.
+- Completed at milestone `core_claim_plus`.
