@@ -28,11 +28,13 @@ Current expansion: the scripts now generate and evaluate a second fixed syntheti
 
 Job `46066e94-78d` completed successfully as a container run, but the new `synthetic_twist_shape_matching` fixture was too ambiguous: `geco3d_coupled_lp` preserved neighborhoods (`geometric_consistency_rate` 1.0 and integral LP) but had worse mean geodesic error than `nearest_feature`. I changed the twist fixture to keep the different geometric deformation while using the validated descriptor-corruption pattern from the first benchmark, and added a generator version so ignored `.npz` fixtures are regenerated when recipes change.
 
+Job `68a88aa2-7c8` completed successfully as a container run, but the generated scores were not valid reproduction evidence: both synthetic settings showed exact accuracy 0.0 for `geco3d_coupled_lp`, while the descriptor baseline remained at 0.75. This traced to a fixture-regeneration bug introduced while generalizing descriptor corruption. The original validated fixture used sequential descriptor overwrites, so later ambiguous vertices could depend on earlier overwritten descriptors. The generalized helper accidentally copied from the unmodified feature array. I restored the sequential overwrite semantics and bumped the managed fixture generator version to force both ignored `.npz` files to regenerate in the next managed run.
+
 Post-job validation: `python validate.py --compare` passed after job `94eef77f-080`. The validator confirmed that `eval/` and `data/` do not import from `method/`, evaluation reads generated artifacts rather than rerunning the method, and `scoring/scores.json` matches the tracked scaled benchmark structure.
 
 ## Remaining
 
-To reach higher milestones, rerun `synthetic_twist_shape_matching` in the managed container after the fixture fix, then update `scoring/reference.json` with the new portable target values and mark `core_claim_plus` if the method remains better than the baselines. Further expansion would use additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables.
+To reach higher milestones, rerun both synthetic settings in the managed container after the sequential descriptor-corruption fix, then update `scoring/reference.json` with the new portable target values and mark `core_claim_plus` if the method remains better than the baselines on both settings. Further expansion would use additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables.
 
 ## Issues
 
@@ -42,7 +44,7 @@ Resolved: job `b62fe56c-4eb` exposed an entrypoint import-path bug. No method re
 
 Resolved: local validation on the login Python could not be trusted after a `uv pip install --system numpy scipy` produced a corrupted local NumPy import (`source code string cannot contain null bytes`). The managed CPU job `94eef77f-080` validated the packaged environment instead, and the same workspace now passes `python validate.py --compare`.
 
-Open during continuation: the login-node Python currently lacks NumPy, so the new second experiment cannot be scored locally. The fix is to run the existing containerized CPU workflow and then update `scoring/reference.json` from the generated scores before claiming `core_claim_plus`.
+Open during continuation: the login-node Python currently lacks NumPy, so the corrected second experiment cannot be scored locally. The fix is to run the existing containerized CPU workflow and then update `scoring/reference.json` from the generated scores before claiming `core_claim_plus`.
 
 Audit note: `scoring/reference.json` contains paper-reported table values plus a clearly labeled `synthetic_full_shape_matching` replacement benchmark entry so that `scores.json`, `TARGETS.md`, and the validator have a common experiment key. The synthetic entry is not presented as a paper-reported result; it is the portable scaled target used by this workspace because the original benchmark datasets and feature pipeline were not packaged.
 

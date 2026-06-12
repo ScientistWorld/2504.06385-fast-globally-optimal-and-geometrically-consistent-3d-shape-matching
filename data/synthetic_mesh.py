@@ -16,7 +16,7 @@ from typing import Iterable
 
 import numpy as np
 
-GENERATOR_VERSION = 2
+GENERATOR_VERSION = 3
 MANAGED_SYNTHETIC_STEMS = {"synthetic_grid_pair", "synthetic_twist_pair"}
 
 
@@ -108,7 +108,7 @@ def _features(vertices: np.ndarray) -> np.ndarray:
 def _corrupt_features(features: np.ndarray, pairs: Iterable[tuple[int, int]], delta: np.ndarray) -> np.ndarray:
     out = features.copy()
     for i, j in pairs:
-        out[i] = features[j] + delta
+        out[i] = out[j] + delta
     return out
 
 

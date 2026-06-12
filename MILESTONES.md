@@ -20,5 +20,9 @@
 - Job `46066e94-78d` ran successfully, but the second synthetic fixture did not support `core_claim_plus` because the coupled method's geodesic error was worse than the descriptor baseline.
 - Fixed the fixture recipe and submitted another CPU test job; current verified milestone remains `core_claim`.
 
+### [2026-06-12 01:08] - core_claim
+- Job `68a88aa2-7c8` ran successfully, but the generalized descriptor-corruption helper broke the original validated synthetic setting and produced unusable scores.
+- Restored the sequential descriptor-overwrite semantics, bumped the managed fixture generator version, and prepared another CPU test job; current verified milestone remains `core_claim`.
+
 ## Stop Justification
-- Not stopped. A CPU test job is being submitted to verify an additional synthetic setting for `core_claim_plus`.
+- Not stopped. A CPU test job is being submitted to verify regenerated synthetic fixtures after the descriptor-corruption fix.
