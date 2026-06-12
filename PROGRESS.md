@@ -8,7 +8,7 @@ The evaluation pipeline is separated from the method and reads JSON artifacts fr
 
 ## Results
 
-Job `b0e844ae-c07` completed successfully and wrote `scoring/scores.json`.
+Job `b0e844ae-c07` completed successfully and wrote `scoring/scores.json`. Follow-up managed CPU job `94eef77f-080` also completed successfully in the packaged container environment, rerunning `scripts/run.sh` end to end.
 
 On `synthetic_full_shape_matching`:
 
@@ -20,6 +20,8 @@ On `synthetic_full_shape_matching`:
 
 This supports the paper's core claim in the scaled setting: coupling product-graph cycle matchings enforces geometric consistency, improves correspondence quality over descriptor-only and uncoupled baselines, and the LP relaxation is tight on the tested instance.
 
+Post-job validation: `python validate.py --compare` passed after job `94eef77f-080`. The validator confirmed that `eval/` and `data/` do not import from `method/`, evaluation reads generated artifacts rather than rerunning the method, and `scoring/scores.json` matches the tracked scaled benchmark structure.
+
 ## Remaining
 
 To reach higher milestones, expand to additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables.
@@ -30,7 +32,7 @@ The paper uses Gurobi and real remeshed shape datasets. This portable environmen
 
 Resolved: job `b62fe56c-4eb` exposed an entrypoint import-path bug. No method results were produced in that run.
 
-Current turn: local validation on the login Python could not be trusted after a `uv pip install --system numpy scipy` produced a corrupted local NumPy import (`source code string cannot contain null bytes`). The container setup still declares the required dependencies in `environment/setup.sh`; submitting a CPU test job to validate the packaged environment rather than relying on this login interpreter.
+Resolved: local validation on the login Python could not be trusted after a `uv pip install --system numpy scipy` produced a corrupted local NumPy import (`source code string cannot contain null bytes`). The managed CPU job `94eef77f-080` validated the packaged environment instead, and the same workspace now passes `python validate.py --compare`.
 
 Audit note: `scoring/reference.json` contains paper-reported table values plus a clearly labeled `synthetic_full_shape_matching` replacement benchmark entry so that `scores.json`, `TARGETS.md`, and the validator have a common experiment key. The synthetic entry is not presented as a paper-reported result; it is the portable scaled target used by this workspace because the original benchmark datasets and feature pipeline were not packaged.
 
