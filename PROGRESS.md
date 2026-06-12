@@ -36,6 +36,8 @@ Job `a5a6cfd8-a4c` completed successfully in the packaged container and verified
 
 Post-job validation: `python validate.py --compare` passed after updating `scoring/reference.json` with the second synthetic target from job `a5a6cfd8-a4c`. The validator confirmed that `eval/` and `data/` do not import from `method/`, evaluation reads generated artifacts rather than rerunning the method, and `scoring/scores.json` matches the tracked scaled benchmark structure.
 
+Final verification hardening: job `a9052726-9cb` completed successfully after the synthetic target vertices were deterministically relabeled with a non-identity order. The reproduced metrics remained unchanged, but the method artifacts now output the non-identity ground-truth map, so an index-only identity shortcut no longer receives perfect scores.
+
 ## Remaining
 
 Further expansion would use additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables. I stopped at `core_claim_plus` because the portable environment now verifies the central LP-coupling claim on two non-identical settings, while moving toward majority/full reproduction would require packaging the original benchmark datasets, SpiderMatch features, and a Gurobi-compatible large-scale solve.

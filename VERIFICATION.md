@@ -2,28 +2,28 @@
 
 ## Initial Assessment
 
-The workspace claimed `core_claim_plus` and had prior managed CPU runs supporting the scaled GeCo3D reproduction on two synthetic shape-matching settings. I reviewed the structure, method/problem separation, scoring files, train/test artifacts, and the final managed run.
+The workspace entered final verification at `core_claim_plus`. Prior managed CPU runs had reproduced the scaled two-setting benchmark, but I found one remaining gym-design weakness: the synthetic target initially shared source vertex indexing, which allowed an index-only shortcut to match the paper-method artifact without solving correspondence.
 
 ## Issues Found
 
-- **Minor:** `scores.json` omitted `face_orientation_consistency_rate` even though the synthetic experiments in `reference.json` assigned that metric a nonzero coefficient.
-- **Minor:** `briefing/evaluation.md` used LP-specific wording in a method-agnostic file.
-- **Minor:** Small synthetic `.npz` benchmark fixtures were ignored even though they are agent-authored data that fit in git, and `data/downloads/.gitkeep` was masked by a later `.gitignore` rule.
+- **Minor:** The synthetic benchmark was vulnerable to an identity-by-index shortcut because source and target vertex labels matched.
+- **Minor:** `data/synthetic_mesh.py` and `eval/__init__.py` contained method-specific wording in files visible to from-scratch agents.
+- **Minor:** `briefing/evaluation.md` described exact accuracy as relying on shared indexing, which became undesirable once the shortcut was identified.
+
+No critical separation or scoring-contract issues remain. `eval/` and `data/` do not import from `method/`, `scripts/download.sh` has no external or `shared/` dependency, and the strict method-agnostic briefing/scoring files do not disclose the paper algorithm.
 
 ## Fixes Applied
 
-- Added `face_orientation_consistency_rate` to the top-level evaluator and populated the metric in `scoring/scores.json` plus the synthetic entries in `scoring/reference.json`.
-- Reworded method-agnostic evaluation text and high-level scoring docs to describe optional solver diagnostics without prescribing the paper's method.
-- Updated `.gitignore` so `data/downloads/.gitkeep`, `data/synthetic_grid_pair.npz`, and `data/synthetic_twist_pair.npz` can be tracked.
-- Confirmed `python validate.py --compare` passes after these changes.
-- Ran managed CPU job `1208ef94-05b`; it completed successfully through `scripts/run.sh`, which now regenerates artifacts via `scripts/reproduce.sh` before train/test evaluation.
-- Confirmed `python validate.py --compare` passes after the managed job output.
+- Added a deterministic non-identity target vertex relabeling in `data/synthetic_mesh.py`, with `gt_map` updated accordingly. This keeps the same geometry and metrics while making vertex index alone an invalid matcher.
+- Reworded method-agnostic documentation in `briefing/evaluation.md`, `data/synthetic_mesh.py`, and `eval/__init__.py`.
+- Submitted managed CPU job `a9052726-9cb`; it completed successfully through `scripts/run.sh`, regenerating the fixtures, method outputs, baseline outputs, and main/train/test scores.
+- Confirmed the regenerated `geco3d_coupled_lp` artifacts now output the non-identity ground-truth map while preserving the reproduced metrics: zero mean geodesic error, exact geometric consistency, and integral LP solutions on both synthetic settings.
 
 ## Final Judgment
 
-The workspace is ready for gym use in both improve and from-scratch modes. Problem and evaluation documents are method-agnostic enough for from-scratch agents; evaluation reads method artifacts without importing from `method/`; scoring covers benefit metrics and constraints; and the final packaged entrypoint has been validated by a managed CPU job.
+The workspace is ready for gym use in both improve and from-scratch modes at the scaled benchmark level. The evaluation is artifact-based and reusable, scoring includes benefit and constraint metrics, train/test split artifacts are complete, and the fixed benchmark no longer admits a trivial index-only perfect solution.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
-- Confidence: high
-- Key limitation: synthetic data only
+- Confidence: medium
+- Key limitation: synthetic data only, with saturated primary metrics for the reproduced method

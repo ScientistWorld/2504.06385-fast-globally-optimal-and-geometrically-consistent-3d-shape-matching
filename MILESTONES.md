@@ -28,5 +28,9 @@
 - Job `a5a6cfd8-a4c` verified the corrected two-setting benchmark in the packaged container.
 - `geco3d_coupled_lp` achieved zero mean geodesic error, exact geometric consistency, and integral LP solutions on both `synthetic_full_shape_matching` and `synthetic_twist_shape_matching`, while descriptor-only and uncoupled baselines remained worse.
 
+### [2026-06-12 01:48] - core_claim_plus
+- Final verification job `a9052726-9cb` passed after hardening the synthetic fixtures with non-identity target vertex labels.
+- The reproduced method still achieved zero mean geodesic error and exact geometric consistency on both fixed synthetic settings, while index-only identity mapping is no longer a valid shortcut.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
