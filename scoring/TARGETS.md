@@ -1,50 +1,36 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: synthetic_full_shape_matching
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+Tests whether a method can recover a dense full-to-full correspondence on the fixed synthetic mesh pair.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+- **Metric:** `mean_geodesic_error` (lower is better)
+- **Run:** `bash scripts/reproduce.sh` to generate artifacts, then `bash scripts/evaluate.sh`
 
-Three kinds of targets:
+## Constraint: geometric_consistency
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+Tests whether the predicted map preserves local mesh neighborhoods rather than achieving low descriptor cost through torn or scrambled assignments.
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+- **Metric:** `geometric_consistency_rate` (higher is better)
+- **Run:** included in `bash scripts/evaluate.sh`
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+## Constraint: smoothness
 
-Example for a steganography paper:
+Tests whether the correspondence induces a smooth low-stretch deformation of mesh edges.
 
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
+- **Metric:** `dirichlet_energy` (lower is better)
+- **Run:** included in `bash scripts/evaluate.sh`
 
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
+## Constraint: relaxation_tightness
 
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
+Tests whether LP-based submissions produce a near-integral relaxed solution on the benchmark instance.
 
-Delete this comment block and fill in your actual targets below.
--->
+- **Metric:** `max_fractionality` (lower is better)
+- **Run:** included in `bash scripts/evaluate.sh` when the method artifact reports LP fractionality
 
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
+## Resource Constraint: problem_size
 
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+Tracks whether improvements come from solving the fixed benchmark rather than changing its scale.
+
+- **Metric:** `num_variables` (lower is better when comparable)
+- **Run:** included in `bash scripts/evaluate.sh` when the method artifact reports LP size

@@ -8,19 +8,29 @@ The evaluation pipeline is separated from the method and reads JSON artifacts fr
 
 ## Results
 
-No reproduction job has completed yet. A CPU smoke/reproduction job is prepared in `scripts/run.sh`.
+Job `b0e844ae-c07` completed successfully and wrote `scoring/scores.json`.
 
-The first CPU smoke job (`b62fe56c-4eb`) failed before running the method because Python could not import the workspace-local `data` package when executing a file inside `baseline/`. This has been fixed by adding package initializers and exporting `/home/user` on `PYTHONPATH` in all entrypoint scripts.
+On `synthetic_full_shape_matching`:
+
+| Method | Mean geodesic error | Exact accuracy | Geometric consistency | Dirichlet energy | Max fractionality |
+|---|---:|---:|---:|---:|---:|
+| `geco3d_coupled_lp` | 0.0000 | 1.0000 | 1.0000 | 0.9964 | 0.0000 |
+| `nearest_feature` | 0.0848 | 0.7500 | 0.6364 | 1.6500 | n/a |
+| `uncoupled_cycle_lp` | 0.3205 | 0.5625 | 0.6061 | 2.6769 | 0.5000 |
+
+This supports the paper's core claim in the scaled setting: coupling product-graph cycle matchings enforces geometric consistency, improves correspondence quality over descriptor-only and uncoupled baselines, and the LP relaxation is tight on the tested instance.
 
 ## Remaining
 
-Run `scripts/reproduce.sh` in the compute container, inspect `scoring/scores.json`, and determine whether the coupled LP improves correspondence/geometric consistency over the descriptor-only and uncoupled baselines.
+To reach higher milestones, expand to additional mesh pairs or real benchmark data and reproduce more of the paper's reported FAUST/SMAL/DT4D/BeCoS tables.
 
 ## Issues
 
 The paper uses Gurobi and real remeshed shape datasets. This portable environment uses SciPy's LP solver and a small synthetic mesh benchmark to avoid licensing and large/gated data dependencies for the first reproducible core-claim test.
 
 Resolved: job `b62fe56c-4eb` exposed an entrypoint import-path bug. No method results were produced in that run.
+
+Known limitation: the current `reference.json` includes a workspace-specific synthetic benchmark target in addition to paper-reported tables so the validator can compare `scores.json`. The paper-table entries remain documented for context, but the completed reproduction score is the synthetic scaled experiment.
 
 ## Deviations from Paper
 
