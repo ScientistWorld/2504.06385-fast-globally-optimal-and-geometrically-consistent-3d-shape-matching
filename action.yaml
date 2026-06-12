@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "core_claim_plus verified: coupled product-graph LP achieves zero geodesic error, exact geometric consistency, and integral solutions on two scaled synthetic shape-matching settings, beating descriptor-only and uncoupled baselines; split scores are also populated."
+notes: "Fixed fresh-clone packaging: download.sh no longer fails without numpy, and data/downloads/.gitkeep is tracked."
