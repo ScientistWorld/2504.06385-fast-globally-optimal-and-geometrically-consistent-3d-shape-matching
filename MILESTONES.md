@@ -12,5 +12,9 @@
 - Managed CPU job `94eef77f-080` reproduced the scaled benchmark in the packaged environment.
 - `geco3d_coupled_lp` achieved zero mean geodesic error, exact geometric consistency, and an integral LP solution on the fixed synthetic full-shape matching instance.
 
+### [2026-06-12 00:00] - core_claim
+- Continuation audit restored `core_claim`: the method implements the paper's coupled product-graph LP and the evaluator is independent of `method/`.
+- Submitted a CPU test job to verify the added `synthetic_twist_shape_matching` setting before claiming `core_claim_plus`.
+
 ## Stop Justification
 - Not stopped. A CPU test job is being submitted to verify an additional synthetic setting for `core_claim_plus`.

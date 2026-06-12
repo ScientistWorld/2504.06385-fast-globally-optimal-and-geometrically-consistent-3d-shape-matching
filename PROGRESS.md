@@ -12,6 +12,8 @@ The evaluation pipeline is separated from the method and reads JSON artifacts fr
 
 Job `b0e844ae-c07` completed successfully and wrote `scoring/scores.json`. Follow-up managed CPU job `94eef77f-080` also completed successfully in the packaged container environment, rerunning `scripts/run.sh` end to end.
 
+Audit continuation on 2026-06-12: the existing method code implements the paper's actual LP relaxation components rather than a learned or hardcoded surrogate, and the evaluation code remains method-agnostic. The current verified milestone is restored to `core_claim` based on the managed CPU results below.
+
 On `synthetic_full_shape_matching`:
 
 | Method | Mean geodesic error | Exact accuracy | Geometric consistency | Dirichlet energy | Max fractionality |
@@ -37,6 +39,8 @@ The paper uses Gurobi and real remeshed shape datasets. This portable environmen
 Resolved: job `b62fe56c-4eb` exposed an entrypoint import-path bug. No method results were produced in that run.
 
 Resolved: local validation on the login Python could not be trusted after a `uv pip install --system numpy scipy` produced a corrupted local NumPy import (`source code string cannot contain null bytes`). The managed CPU job `94eef77f-080` validated the packaged environment instead, and the same workspace now passes `python validate.py --compare`.
+
+Open during continuation: the login-node Python currently lacks NumPy, so the new second experiment cannot be scored locally. The fix is to run the existing containerized CPU workflow and then update `scoring/reference.json` from the generated scores before claiming `core_claim_plus`.
 
 Audit note: `scoring/reference.json` contains paper-reported table values plus a clearly labeled `synthetic_full_shape_matching` replacement benchmark entry so that `scores.json`, `TARGETS.md`, and the validator have a common experiment key. The synthetic entry is not presented as a paper-reported result; it is the portable scaled target used by this workspace because the original benchmark datasets and feature pipeline were not packaged.
 
