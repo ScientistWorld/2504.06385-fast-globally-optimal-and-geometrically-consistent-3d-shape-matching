@@ -6,4 +6,4 @@
 set -e
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
-bash hardening/run_all.sh
+HARDEN_TAG=job4-asym06 bash hardening/run_all.sh

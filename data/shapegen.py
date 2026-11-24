@@ -39,13 +39,13 @@ DESCRIPTOR_DIM = 8
 # sphere samples before any partial cut.
 EXPERIMENTS: dict[str, dict] = {
     "full_shape_matching": dict(
-        n_source=64, n_target=44, asym=0.30, noise=0.40, drift=0.25, partial=0.0
+        n_source=64, n_target=44, asym=0.60, noise=0.40, drift=0.25, partial=0.0
     ),
     "noisy_descriptor_matching": dict(
         n_source=64, n_target=44, asym=0.20, noise=0.55, drift=0.30, partial=0.0
     ),
     "partial_to_full_matching": dict(
-        n_source=84, n_target=44, asym=0.30, noise=0.40, drift=0.25, partial=0.25
+        n_source=84, n_target=44, asym=0.60, noise=0.40, drift=0.25, partial=0.25
     ),
 }
 
