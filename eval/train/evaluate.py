@@ -138,7 +138,8 @@ class PairGeometry:
         distinct = (p != q) & (q != r) & (p != r)
         tri_n = np.cross(self.vy[q] - self.vy[p], self.vy[r] - self.vy[p])
         side = np.sum(tri_n * (self.normals[p] + self.normals[q] + self.normals[r]), axis=1)
-        orientation = float(np.mean(distinct & (side > 0)))
+        n_nondeg = int(np.sum(distinct))
+        orientation = float(np.sum(distinct & (side > 0)) / n_nondeg) if n_nondeg else 0.0
         energy = self._dirichlet(self.vy[vm])
         if energy <= 0 or self.e_gt <= 0:
             dirichlet = DIRICHLET_CAP

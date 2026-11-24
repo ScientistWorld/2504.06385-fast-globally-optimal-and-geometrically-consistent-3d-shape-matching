@@ -138,7 +138,8 @@ class Scorer:
         nondeg = (p != q) & (q != r) & (p != r)
         tn = np.cross(self.vy[q] - self.vy[p], self.vy[r] - self.vy[p])
         up = np.sum(tn * (self.normals[p] + self.normals[q] + self.normals[r]), axis=1) > 0
-        orient = float(np.mean(nondeg & up))
+        n_nondeg = int(np.sum(nondeg))
+        orient = float(np.sum(nondeg & up) / n_nondeg) if n_nondeg else 0.0
         e = self._energy(self.vy[vm])
         dir_ratio = DIRICHLET_CAP if (e <= 0 or self.e_ref <= 0) else min(abs(math.log(e / self.e_ref)), DIRICHLET_CAP)
         return {

@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import traceback
@@ -178,13 +179,17 @@ def build_lp(inputs: dict, cost: np.ndarray, coupled: bool = True) -> dict:
     )
 
 
-def solve_lp(lp: dict) -> tuple[np.ndarray, dict]:
+LP_METHOD = os.environ.get("GECO_LP_METHOD", "highs-ipm")
+
+
+def solve_lp(lp: dict, method: str | None = None, options: dict | None = None) -> tuple[np.ndarray, dict]:
     res = linprog(
         lp["c"],
         A_eq=lp["A"],
         b_eq=lp["b"],
         bounds=(0.0, None),
-        method="highs",
+        method=method or LP_METHOD,
+        options=options or {},
     )
     if res.x is None:
         raise RuntimeError(f"LP failed: {res.message}")
