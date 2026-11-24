@@ -1,0 +1,115 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "full_shape_matching": {
+      "results": {
+        "geco3d_coupled_lp": {
+          "mean_geodesic_error": 0.08751362488035827,
+          "dirichlet_energy_log_ratio": 0.19566044289124435,
+          "geometric_consistency_rate": 0.997517730496454,
+          "orientation_preservation_rate": 0.9588574344693889
+        },
+        "nearest_feature": {
+          "mean_geodesic_error": 0.14571936259603274,
+          "dirichlet_energy_log_ratio": 0.67420959119904,
+          "geometric_consistency_rate": 0.7191489361702128,
+          "orientation_preservation_rate": 0.666016960925049
+        },
+        "uncoupled_cycle_lp": {
+          "mean_geodesic_error": 0.12925065930928883,
+          "dirichlet_energy_log_ratio": 0.5168451309229087,
+          "geometric_consistency_rate": 0.8148936170212766,
+          "orientation_preservation_rate": 0.739610413985414
+        }
+      }
+    },
+    "noisy_descriptor_matching": {
+      "results": {
+        "geco3d_coupled_lp": {
+          "mean_geodesic_error": 0.18504977562416075,
+          "dirichlet_energy_log_ratio": 0.5294859572245689,
+          "geometric_consistency_rate": 0.997517730496454,
+          "orientation_preservation_rate": 0.6368750000000001
+        },
+        "nearest_feature": {
+          "mean_geodesic_error": 0.24538774287582732,
+          "dirichlet_energy_log_ratio": 1.22147976407456,
+          "geometric_consistency_rate": 0.553191489361702,
+          "orientation_preservation_rate": 0.532608182825164
+        },
+        "uncoupled_cycle_lp": {
+          "mean_geodesic_error": 0.20954976827928315,
+          "dirichlet_energy_log_ratio": 0.8135919107053565,
+          "geometric_consistency_rate": 0.7209219858156029,
+          "orientation_preservation_rate": 0.576570977456402
+        }
+      }
+    },
+    "partial_to_full_matching": {
+      "results": {
+        "geco3d_coupled_lp": {
+          "mean_geodesic_error": 0.10069969081744831,
+          "dirichlet_energy_log_ratio": 0.28021608007127224,
+          "geometric_consistency_rate": 0.999243788775481,
+          "orientation_preservation_rate": 0.9452276971394618
+        },
+        "nearest_feature": {
+          "mean_geodesic_error": 0.15292337227563307,
+          "dirichlet_energy_log_ratio": 0.8977448342985943,
+          "geometric_consistency_rate": 0.741049073342783,
+          "orientation_preservation_rate": 0.6653929196072262
+        },
+        "uncoupled_cycle_lp": {
+          "mean_geodesic_error": 0.13336317628565914,
+          "dirichlet_energy_log_ratio": 0.5036629346439578,
+          "geometric_consistency_rate": 0.8574847019203112,
+          "orientation_preservation_rate": 0.769233510132411
+        }
+      }
+    }
+  },
+  "_diagnostics": {
+    "full_shape_matching": {
+      "geco3d_coupled_lp": {
+        "returncode": 0,
+        "failed_pairs": 0
+      },
+      "nearest_feature": {
+        "returncode": 0,
+        "failed_pairs": 0
+      },
+      "uncoupled_cycle_lp": {
+        "returncode": 0,
+        "failed_pairs": 0
+      }
+    },
+    "noisy_descriptor_matching": {
+      "geco3d_coupled_lp": {
+        "returncode": 0,
+        "failed_pairs": 0
+      },
+      "nearest_feature": {
+        "returncode": 0,
+        "failed_pairs": 0
+      },
+      "uncoupled_cycle_lp": {
+        "returncode": 0,
+        "failed_pairs": 0
+      }
+    },
+    "partial_to_full_matching": {
+      "geco3d_coupled_lp": {
+        "returncode": 0,
+        "failed_pairs": 0
+      },
+      "nearest_feature": {
+        "returncode": 0,
+        "failed_pairs": 0
+      },
+      "uncoupled_cycle_lp": {
+        "returncode": 0,
+        "failed_pairs": 0
+      }
+    }
+  }
+}

@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Calibration job 5: source/target resolution ratios (96/32, 100/40, 80/28 full; 96/32 noisy; 128/32 partial) x 3 seeds for NN, smoothed NN, rigid ICP, GeCo3D (with LP fractionality), uncoupled LP, orientation-constrained GeCo3D. Diagnoses the fold maps GeCo3D returned on closed shapes at 64/44."
+notes: "Hardening job 6 (final settings: source ~3x finer than target). Reference determinism check, gym reference run via evaluate_train.sh / evaluate_test.sh, stale-score check, 11 shortcuts, honest/weaker variants, simple rules and orientation-constrained GeCo3D through the hidden test, rank proxy with paired comparisons."
