@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job 6 (final settings: source ~3x finer than target). Reference determinism check, gym reference run via evaluate_train.sh / evaluate_test.sh, stale-score check, 11 shortcuts, honest/weaker variants, simple rules and orientation-constrained GeCo3D through the hidden test, rank proxy with paired comparisons."
+notes: "Gym rebuilt and hardened: hidden test generated only in eval/test and run through a matcher interface with full failure scoring; GeCo3D beats both baselines on all 3 experiments; better variants beat the reference beyond paired noise (t=2.2-4.9); 10/11 shortcuts closed, git-history read left open (HARDENING.md)."
