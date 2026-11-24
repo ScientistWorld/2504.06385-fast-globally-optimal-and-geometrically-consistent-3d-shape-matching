@@ -1,11 +1,32 @@
 # Experiment Overview
 
-## synthetic_full_shape_matching
+All three experiments ask for a dense vertex-to-vertex correspondence between
+two independently triangulated poses of a non-rigidly deforming, nearly
+left/right-symmetric synthetic shape. They score correspondence accuracy
+together with the quality of the map as a surface map: smoothness relative to
+the true correspondence, preservation of mesh neighbourhoods, and absence of
+inside-out (orientation-reversing) pieces. A method cannot gain on one of
+these by giving up the others: collapsed, torn or folded maps lose on the
+smoothness and orientation measures even when their neighbourhoods are
+preserved. The hidden test pairs are new instances of the same distribution
+as the visible training pairs, and the method is run on them at test time.
 
-This experiment tests dense full-to-full shape correspondence on a small fixed triangular mesh pair with known ground truth. It is designed to verify the central scientific claim in a portable setting: the predicted map should have low correspondence error while preserving local neighborhoods and producing a smooth surface deformation.
+## full_shape_matching (weight 0.40)
 
-The experiment also includes simple comparison methods so future agents can tell whether an improvement is due to genuine geometric matching behavior rather than descriptor-only vertex assignment.
+Full-to-full matching with moderately noisy descriptors. Establishes whether a
+method recovers an accurate, smooth, consistent correspondence when the
+per-vertex evidence is informative but imperfect.
 
-## synthetic_twist_shape_matching
+## noisy_descriptor_matching (weight 0.35)
 
-This experiment repeats the dense correspondence test on a second synthetic mesh pair with a different smooth deformation and descriptor ambiguity pattern. It is intended to check whether improvements transfer beyond a single fixed instance while preserving the same success criteria.
+The same task with much noisier and more strongly symmetric descriptors.
+Establishes how well a method copes with ambiguous evidence, where locally
+plausible but globally wrong (for example mirrored or folded) solutions
+compete with the true one. The reference method is furthest from the bound
+here.
+
+## partial_to_full_matching (weight 0.25)
+
+About a quarter of the source surface (a random cap) is removed while the
+target stays complete. Establishes whether a method handles a source with a
+boundary and matches it into the right region of a complete target.

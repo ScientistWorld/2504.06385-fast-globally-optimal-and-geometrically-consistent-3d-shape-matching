@@ -1,3 +1,5 @@
+> **Superseded.** This report verified the pre-hardening gym (two fixed 16-vertex grid pairs). That gym was replaced in the hardening iteration; see `HARDENING.md`.
+
 # Verification Report
 
 ## Initial Assessment

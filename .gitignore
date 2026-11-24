@@ -238,3 +238,7 @@ data/downloads/
 !data/train/
 !data/train/**/
 !data/train/**/*.npz
+
+# hardening run resume markers
+hardening/results/.done_*
+hardening/results/.job_tag

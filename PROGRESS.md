@@ -60,3 +60,8 @@ Audit note: `scoring/reference.json` contains paper-reported table values plus c
 - **Solver:** The paper uses Gurobi 10. This reproduction uses SciPy HiGHS for the same LP relaxation because Gurobi licensing is not guaranteed in the benchmark container.
 - **Scale:** The paper uses meshes decimated to hundreds or thousands of triangles. This reproduction initially uses an 18-face mesh so the full coupled product-graph LP can be solved quickly in a CPU job.
 - **Distortion bound:** The paper's large-scale experiments add a distortion-bound construction with duplicated product vertices. This reproduction uses the base GeCo3D product graph with target self-edges, which preserves the core cycle/product-graph/coupling LP but omits that runtime-scale enhancement.
+
+## Hardening iteration (2026-11-24)
+
+- **Data and scale:** the 18-face fixtures were replaced by procedurally generated articulated creature pairs, about 96 source and 32 target vertices (128 source before the partial cut). Target meshes are about 3× coarser because the distortion-bound construction is not implemented; see `HARDENING.md` §6.
+- **Solver:** HiGHS interior point (deterministic, no time limit), with the paper's supp. C.2 coupling resolution.

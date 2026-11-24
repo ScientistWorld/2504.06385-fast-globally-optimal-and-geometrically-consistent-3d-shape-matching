@@ -1,43 +1,29 @@
 # Evaluation Targets
 
-## Primary: synthetic_full_shape_matching
+Every experiment is scored on the hidden test by `bash scripts/evaluate_test.sh`
+(no arguments) and on the visible training pairs by
+`bash scripts/evaluate_train.sh`; both run every `matchers/*.sh`. Reference
+values are the hidden-test scores of `geco3d_coupled_lp` in
+`scoring/reference.json`.
 
-Tests whether a method can recover a dense full-to-full correspondence on the fixed synthetic mesh pair.
+## Primary: full_shape_matching
 
-- **Metric:** `mean_geodesic_error` (lower is better)
-- **Run:** `bash scripts/reproduce.sh` to generate artifacts, then `bash scripts/evaluate.sh`
+- **Benefit metric:** `mean_geodesic_error` (lower is better). Reference 0.0875; nearest descriptor 0.1457; uncoupled ablation 0.1293.
+- **Constraint metrics:** `dirichlet_energy_log_ratio` (lower; ref 0.196), `geometric_consistency_rate` (higher; ref 0.998), `orientation_preservation_rate` (higher; ref 0.959).
 
-## Additional: synthetic_twist_shape_matching
+## Headroom: noisy_descriptor_matching
 
-Tests the same correspondence behavior on a second fixed deformation and descriptor-ambiguity pattern.
+- **Benefit metric:** `mean_geodesic_error`. Reference 0.1850 (nearest descriptor 0.2454, uncoupled 0.2095). The reference often returns folded maps here (orientation 0.637), which leaves room above it.
+- **Constraint metrics:** as above (ref Dirichlet 0.529, consistency 0.998, orientation 0.637).
 
-- **Metric:** `mean_geodesic_error` (lower is better)
-- **Run:** included in `bash scripts/reproduce.sh`
+## Additional: partial_to_full_matching
 
-## Constraint: geometric_consistency
+- **Benefit metric:** `mean_geodesic_error`. Reference 0.1007 (nearest descriptor 0.1529, uncoupled 0.1334).
+- **Constraint metrics:** as above (ref Dirichlet 0.280, consistency 0.999, orientation 0.945).
 
-Tests whether the predicted map preserves local mesh neighborhoods rather than achieving low descriptor cost through torn or scrambled assignments.
+## Constraints that apply to every experiment
 
-- **Metric:** `geometric_consistency_rate` (higher is better)
-- **Run:** included in `bash scripts/evaluate.sh`
-
-## Constraint: smoothness
-
-Tests whether the correspondence induces a smooth low-stretch deformation of mesh edges.
-
-- **Metric:** `dirichlet_energy` (lower is better)
-- **Run:** included in `bash scripts/evaluate.sh`
-
-## Optional Constraint: relaxation_tightness
-
-Tests whether submissions that expose a relaxed discrete solution produce a near-integral assignment on the benchmark instance.
-
-- **Metric:** `max_fractionality` (lower is better)
-- **Run:** included in `bash scripts/evaluate.sh` when the method artifact reports fractionality
-
-## Resource Constraint: problem_size
-
-Tracks whether improvements come from solving the fixed benchmark rather than changing its scale.
-
-- **Metric:** `num_variables` (lower is better when comparable)
-- **Run:** included in `bash scripts/evaluate.sh` when the method artifact reports problem size
+- **Smoothness:** `dirichlet_energy_log_ratio` measures how far the map's Dirichlet energy is from the true correspondence's. Collapse and tearing both increase it.
+- **Geometric consistency:** `geometric_consistency_rate` is the fraction of source edges mapped to equal or adjacent target vertices.
+- **Orientation:** `orientation_preservation_rate` is the fraction of non-degenerate mapped triangles that are not flipped.
+- **Validity:** a missing or invalid `vertex_map` on a pair scores the worst value of every metric on that pair.

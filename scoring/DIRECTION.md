@@ -2,19 +2,30 @@
 
 ## Research Problem
 
-This benchmark concerns dense correspondence between triangular surface meshes under nonrigid deformation. The scientific goal is to improve shape matching while preserving local mesh neighborhoods and avoiding torn or inconsistent maps.
+Dense correspondence between triangle meshes of a non-rigidly deforming shape
+under noisy, ambiguous (nearly symmetric) per-vertex evidence. The goal is an
+accurate correspondence that is also a good surface map: smooth, neighbourhood
+preserving and free of inside-out flips.
 
 ## Core Contribution Scope
 
-Work should stay within geometry-aware discrete shape matching. Improvements should address how surface adjacency, edge compatibility, cycle/path consistency, or graph constraints are used to obtain better correspondences.
+Improvements to how surface structure is used to turn noisy per-vertex
+evidence into a consistent map: matching formulations, constraints,
+relaxations and their solution or decoding, cost design, and handling of
+ambiguity (symmetry, folds), partiality and resolution differences.
 
 ## Approach Scope
 
-In-bounds changes include alternative cost functions, stronger or more efficient consistency constraints, improved LP/ILP relaxations, better extraction of vertex maps from discrete edge assignments, or other graph-based matching formulations that explicitly model mesh neighborhoods.
+In bounds: discrete or continuous optimisation over correspondences, graph or
+product-graph formulations, stronger consistency or orientation constraints,
+better use of the given descriptors (filtering, learning on the training pairs),
+intrinsic geometric features computed from the meshes, multi-stage or
+refinement pipelines.
 
 ## Out of Bounds
 
-- Pure descriptor nearest-neighbor methods that ignore mesh adjacency as the central mechanism.
-- Learning a generic model to map source vertices to target vertices without an explicit geometric matching formulation.
-- Changing the benchmark mesh, labels, or evaluation protocol to make the task easier.
-- Using the ground-truth correspondence during inference or postprocessing.
+- Reading ground truth or test-instance generators (`eval/test/`, git history).
+- Changing the data, evaluators or matcher contract.
+- Methods whose only gain is on one metric at the cost of the task, such as
+  collapsing maps to raise consistency. These are scored down by the other
+  metrics.

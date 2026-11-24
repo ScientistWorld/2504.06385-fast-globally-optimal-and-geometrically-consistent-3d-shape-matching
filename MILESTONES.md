@@ -32,5 +32,10 @@
 - Final verification job `a9052726-9cb` passed after hardening the synthetic fixtures with non-identity target vertex labels.
 - The reproduced method still achieved zero mean geodesic error and exact geometric consistency on both fixed synthetic settings, while index-only identity mapping is no longer a valid shortcut.
 
+### [2026-11-24] - core_claim_plus
+- Hardening iteration: the benchmark was rebuilt because the old 16-vertex fixtures were saturated and their test answers were visible. The new benchmark uses procedural articulated shape pairs with noisy near-symmetric descriptors. Its hidden test pairs are generated only in `eval/test/`, and every `matchers/*.sh` is run on them through an input-only interface with failure scoring.
+- The GeCo3D coupled LP (paper cost, supp. C.2 coupling resolution) beats the uncoupled ablation and nearest-descriptor matching on all three experiments on the hidden test, in the paper's direction: geodesic error 0.0875 / 0.185 / 0.101 vs 0.129 / 0.210 / 0.133 and 0.146 / 0.245 / 0.153. It is also the smoothest and most consistent of the three.
+- Better variants (descriptor smoothing, orientation constraints) score above the reference beyond paired noise; weaker variants, simple rules and 10 of 11 shortcuts score below it. Details are in `HARDENING.md`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
