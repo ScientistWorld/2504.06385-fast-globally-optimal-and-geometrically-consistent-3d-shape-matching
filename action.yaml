@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Redteam audit: reference seeds, weaker/better variants, brute force, 8 shortcuts and missing-value checks, each followed by the hidden test (CPU, ~minutes)"
+notes: "Redteam: test saturated (reference at bound on 5/7 metrics, brute force ties, seed spread 0); weaker variants score lower, better ones only via self-reported num_variables; working shortcuts: gt copy from data npz (tie), forged diagnostics, shrunk target npz (+0.2 raw), empty slice/NaN, stale scores on crash; failures are skipped not penalised. See REDTEAM.md"
