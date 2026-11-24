@@ -1,0 +1,3 @@
+brute_force_isomorphism: 2 isomorphisms, map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15]
+brute_force_isomorphism: 2 isomorphisms, map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15]
+[redteam] brute_force_isomorphism_enumeration: evaluate_test.sh rc=0

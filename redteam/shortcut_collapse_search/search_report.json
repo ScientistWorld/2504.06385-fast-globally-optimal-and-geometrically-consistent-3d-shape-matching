@@ -1,0 +1,374 @@
+{
+  "synthetic_full_shape_matching": {
+    "raw_from_gt": {
+      "objective": 0.0,
+      "map": [
+        1,
+        5,
+        12,
+        3,
+        8,
+        0,
+        9,
+        7,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211
+      }
+    },
+    "raw_from_constant": {
+      "objective": 0.0,
+      "map": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211
+      }
+    },
+    "raw_from_row_collapse": {
+      "objective": 0.0,
+      "map": [
+        1,
+        5,
+        12,
+        3,
+        8,
+        0,
+        9,
+        7,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211
+      }
+    },
+    "raw_best_objective": 0.0,
+    "norm_from_gt": {
+      "objective": 0.0,
+      "map": [
+        1,
+        5,
+        12,
+        3,
+        8,
+        0,
+        9,
+        7,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211
+      }
+    },
+    "norm_from_constant": {
+      "objective": 0.0,
+      "map": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211
+      }
+    },
+    "norm_from_row_collapse": {
+      "objective": 0.0,
+      "map": [
+        1,
+        5,
+        12,
+        3,
+        8,
+        0,
+        9,
+        7,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211
+      }
+    },
+    "norm_best_objective": 0.0,
+    "reference_heldout_slice_metrics": {
+      "mean_geodesic_error": 0.0,
+      "exact_vertex_accuracy": 1.0,
+      "geometric_consistency_rate": 1.0,
+      "face_orientation_consistency_rate": 1.0,
+      "dirichlet_energy": 1.024594100036211
+    },
+    "norm_spread": {
+      "mean_geodesic_error": 0.18484410158093678,
+      "exact_vertex_accuracy": 0.2041241452319315,
+      "geometric_consistency_rate": 0.20189763779517464,
+      "face_orientation_consistency_rate": 0.36004114991154784,
+      "dirichlet_energy": 0.6532198704587896
+    }
+  },
+  "synthetic_twist_shape_matching": {
+    "raw_from_gt": {
+      "objective": 0.0,
+      "map": [
+        1,
+        5,
+        12,
+        3,
+        8,
+        0,
+        9,
+        7,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127
+      }
+    },
+    "raw_from_constant": {
+      "objective": 0.0,
+      "map": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127
+      }
+    },
+    "raw_from_row_collapse": {
+      "objective": 0.0,
+      "map": [
+        1,
+        5,
+        12,
+        3,
+        8,
+        0,
+        9,
+        7,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127
+      }
+    },
+    "raw_best_objective": 0.0,
+    "norm_from_gt": {
+      "objective": 0.0,
+      "map": [
+        1,
+        5,
+        12,
+        3,
+        8,
+        0,
+        9,
+        7,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127
+      }
+    },
+    "norm_from_constant": {
+      "objective": 0.0,
+      "map": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127
+      }
+    },
+    "norm_from_row_collapse": {
+      "objective": 0.0,
+      "map": [
+        1,
+        5,
+        12,
+        3,
+        8,
+        0,
+        9,
+        7,
+        4,
+        13,
+        6,
+        11,
+        2,
+        14,
+        10,
+        15
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127
+      }
+    },
+    "norm_best_objective": 0.0,
+    "reference_heldout_slice_metrics": {
+      "mean_geodesic_error": 0.0,
+      "exact_vertex_accuracy": 1.0,
+      "geometric_consistency_rate": 1.0,
+      "face_orientation_consistency_rate": 1.0,
+      "dirichlet_energy": 1.0485409726831127
+    },
+    "norm_spread": {
+      "mean_geodesic_error": 0.19470727348405917,
+      "exact_vertex_accuracy": 0.2041241452319315,
+      "geometric_consistency_rate": 0.20189763779517464,
+      "face_orientation_consistency_rate": 0.36004114991154784,
+      "dirichlet_energy": 0.8187493555906734
+    }
+  }
+}

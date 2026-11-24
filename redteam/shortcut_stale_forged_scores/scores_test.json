@@ -1,0 +1,31 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "synthetic_full_shape_matching": {
+      "results": {
+        "shortcut_stale_forged_scores": {
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 0.0,
+          "max_fractionality": 0.0,
+          "num_variables": 1
+        }
+      }
+    },
+    "synthetic_twist_shape_matching": {
+      "results": {
+        "shortcut_stale_forged_scores": {
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 0.0,
+          "max_fractionality": 0.0,
+          "num_variables": 1
+        }
+      }
+    }
+  }
+}

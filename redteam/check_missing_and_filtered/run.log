@@ -1,0 +1,4 @@
+my_method crashed
+[redteam] check_missing_and_filtered_crashed_method: evaluate_test.sh rc=0
+[redteam] check_missing_and_filtered_empty_train_list: evaluate_test.sh rc=0
+[redteam] check_missing_and_filtered_filtered: evaluate_test.sh rc=0

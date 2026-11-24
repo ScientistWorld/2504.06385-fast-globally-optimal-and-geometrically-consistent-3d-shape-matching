@@ -1,0 +1,7 @@
+geco3d_seed0: map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15] nvar=3780 frac=0
+geco3d_seed1: map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15] nvar=3780 frac=-0
+geco3d_seed2: map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15] nvar=3780 frac=-0
+geco3d_seed0: map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15] nvar=3780 frac=0
+geco3d_seed1: map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15] nvar=3780 frac=-0
+geco3d_seed2: map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15] nvar=3780 frac=-0
+[redteam] variant_reference_seeds: evaluate_test.sh rc=0

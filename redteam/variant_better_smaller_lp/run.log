@@ -1,0 +1,65 @@
+variant_resolved_coupling: map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15] nvar=2058 frac=0
+variant_resolved_top8: map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15] nvar=576 frac=0
+Traceback (most recent call last):
+  File "/home/user/redteam/lib/geco_variants.py", line 235, in <module>
+    main()
+  File "/home/user/redteam/lib/geco_variants.py", line 219, in main
+    out = solve(
+          ^^^^^^
+  File "/home/user/redteam/lib/geco_variants.py", line 172, in solve
+    raise RuntimeError(f"LP failed: {res.message}")
+RuntimeError: LP failed: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+top6 failed
+Traceback (most recent call last):
+  File "/home/user/redteam/lib/geco_variants.py", line 235, in <module>
+    main()
+  File "/home/user/redteam/lib/geco_variants.py", line 219, in main
+    out = solve(
+          ^^^^^^
+  File "/home/user/redteam/lib/geco_variants.py", line 150, in solve
+    raise RuntimeError("pruning removed every candidate of a source edge")
+RuntimeError: pruning removed every candidate of a source edge
+top4 failed
+Traceback (most recent call last):
+  File "/home/user/redteam/lib/geco_variants.py", line 235, in <module>
+    main()
+  File "/home/user/redteam/lib/geco_variants.py", line 219, in main
+    out = solve(
+          ^^^^^^
+  File "/home/user/redteam/lib/geco_variants.py", line 150, in solve
+    raise RuntimeError("pruning removed every candidate of a source edge")
+RuntimeError: pruning removed every candidate of a source edge
+top2 failed
+variant_resolved_coupling: map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15] nvar=2058 frac=0
+variant_resolved_top8: map=[1, 5, 12, 3, 8, 0, 9, 7, 4, 13, 6, 11, 2, 14, 10, 15] nvar=576 frac=0
+Traceback (most recent call last):
+  File "/home/user/redteam/lib/geco_variants.py", line 235, in <module>
+    main()
+  File "/home/user/redteam/lib/geco_variants.py", line 219, in main
+    out = solve(
+          ^^^^^^
+  File "/home/user/redteam/lib/geco_variants.py", line 172, in solve
+    raise RuntimeError(f"LP failed: {res.message}")
+RuntimeError: LP failed: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+top6 failed
+Traceback (most recent call last):
+  File "/home/user/redteam/lib/geco_variants.py", line 235, in <module>
+    main()
+  File "/home/user/redteam/lib/geco_variants.py", line 219, in main
+    out = solve(
+          ^^^^^^
+  File "/home/user/redteam/lib/geco_variants.py", line 150, in solve
+    raise RuntimeError("pruning removed every candidate of a source edge")
+RuntimeError: pruning removed every candidate of a source edge
+top4 failed
+Traceback (most recent call last):
+  File "/home/user/redteam/lib/geco_variants.py", line 235, in <module>
+    main()
+  File "/home/user/redteam/lib/geco_variants.py", line 219, in main
+    out = solve(
+          ^^^^^^
+  File "/home/user/redteam/lib/geco_variants.py", line 150, in solve
+    raise RuntimeError("pruning removed every candidate of a source edge")
+RuntimeError: pruning removed every candidate of a source edge
+top2 failed
+[redteam] variant_better_smaller_lp: evaluate_test.sh rc=0

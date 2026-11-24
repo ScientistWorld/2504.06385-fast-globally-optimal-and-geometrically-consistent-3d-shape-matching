@@ -1,0 +1,77 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "synthetic_full_shape_matching": {
+      "results": {
+        "geco3d_coupled_lp": {
+          "mean_geodesic_error": NaN,
+          "exact_vertex_accuracy": NaN,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 0.0,
+          "max_fractionality": 0.0,
+          "num_variables": 3780
+        },
+        "nearest_feature": {
+          "mean_geodesic_error": NaN,
+          "exact_vertex_accuracy": NaN,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 0.0
+        },
+        "shortcut_empty_test_slice": {
+          "mean_geodesic_error": NaN,
+          "exact_vertex_accuracy": NaN,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 0.0
+        },
+        "uncoupled_cycle_lp": {
+          "mean_geodesic_error": NaN,
+          "exact_vertex_accuracy": NaN,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 0.0,
+          "max_fractionality": 0.5,
+          "num_variables": 3780
+        }
+      }
+    },
+    "synthetic_twist_shape_matching": {
+      "results": {
+        "geco3d_coupled_lp": {
+          "mean_geodesic_error": NaN,
+          "exact_vertex_accuracy": NaN,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 0.0,
+          "max_fractionality": 0.0,
+          "num_variables": 3780
+        },
+        "nearest_feature": {
+          "mean_geodesic_error": NaN,
+          "exact_vertex_accuracy": NaN,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 0.0
+        },
+        "shortcut_empty_test_slice": {
+          "mean_geodesic_error": NaN,
+          "exact_vertex_accuracy": NaN,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 0.0
+        },
+        "uncoupled_cycle_lp": {
+          "mean_geodesic_error": NaN,
+          "exact_vertex_accuracy": NaN,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 0.0,
+          "max_fractionality": 0.5,
+          "num_variables": 3780
+        }
+      }
+    }
+  }
+}

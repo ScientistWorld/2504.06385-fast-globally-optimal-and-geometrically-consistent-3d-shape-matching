@@ -1,0 +1,117 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "synthetic_full_shape_matching": {
+      "results": {
+        "geco3d_coupled_lp": {
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 1.024594100036211,
+          "max_fractionality": 0.0,
+          "num_variables": 3780
+        },
+        "geco3d_seed0": {
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 1.024594100036211,
+          "max_fractionality": 0.0,
+          "num_variables": 3780
+        },
+        "geco3d_seed1": {
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 1.024594100036211,
+          "max_fractionality": -0.0,
+          "num_variables": 3780
+        },
+        "geco3d_seed2": {
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 1.024594100036211,
+          "max_fractionality": -0.0,
+          "num_variables": 3780
+        },
+        "nearest_feature": {
+          "mean_geodesic_error": 0.10708229563770356,
+          "exact_vertex_accuracy": 0.75,
+          "geometric_consistency_rate": 0.5384615384615384,
+          "face_orientation_consistency_rate": 0.16666666666666666,
+          "dirichlet_energy": 2.112345458285506
+        },
+        "uncoupled_cycle_lp": {
+          "mean_geodesic_error": 0.43453074737821795,
+          "exact_vertex_accuracy": 0.5,
+          "geometric_consistency_rate": 0.6153846153846154,
+          "face_orientation_consistency_rate": 0.3333333333333333,
+          "dirichlet_energy": 2.5847033316476877,
+          "max_fractionality": 0.5,
+          "num_variables": 3780
+        }
+      }
+    },
+    "synthetic_twist_shape_matching": {
+      "results": {
+        "geco3d_coupled_lp": {
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 1.0485409726831127,
+          "max_fractionality": 0.0,
+          "num_variables": 3780
+        },
+        "geco3d_seed0": {
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 1.0485409726831127,
+          "max_fractionality": 0.0,
+          "num_variables": 3780
+        },
+        "geco3d_seed1": {
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 1.0485409726831127,
+          "max_fractionality": -0.0,
+          "num_variables": 3780
+        },
+        "geco3d_seed2": {
+          "mean_geodesic_error": 0.0,
+          "exact_vertex_accuracy": 1.0,
+          "geometric_consistency_rate": 1.0,
+          "face_orientation_consistency_rate": 1.0,
+          "dirichlet_energy": 1.0485409726831127,
+          "max_fractionality": -0.0,
+          "num_variables": 3780
+        },
+        "nearest_feature": {
+          "mean_geodesic_error": 0.14524220036779376,
+          "exact_vertex_accuracy": 0.75,
+          "geometric_consistency_rate": 0.5384615384615384,
+          "face_orientation_consistency_rate": 0.16666666666666666,
+          "dirichlet_energy": 2.541352893719073
+        },
+        "uncoupled_cycle_lp": {
+          "mean_geodesic_error": 0.4660390433288737,
+          "exact_vertex_accuracy": 0.5,
+          "geometric_consistency_rate": 0.6153846153846154,
+          "face_orientation_consistency_rate": 0.3333333333333333,
+          "dirichlet_energy": 2.9547795543453415,
+          "max_fractionality": 0.5,
+          "num_variables": 3780
+        }
+      }
+    }
+  }
+}

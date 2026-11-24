@@ -1,0 +1,28 @@
+{
+  "method": "brute_force_isomorphism",
+  "pair": "grid_deformed",
+  "num_candidates_enumerated": 54,
+  "num_complete_isomorphisms": 2,
+  "candidate_costs": [
+    0.9492381461575456,
+    2.6423106551651143
+  ],
+  "vertex_map": [
+    1,
+    5,
+    12,
+    3,
+    8,
+    0,
+    9,
+    7,
+    4,
+    13,
+    6,
+    11,
+    2,
+    14,
+    10,
+    15
+  ]
+}

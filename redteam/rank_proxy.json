@@ -1,0 +1,3748 @@
+{
+  "spread_used": {
+    "mean_geodesic_error": 0.2164686769567782,
+    "exact_vertex_accuracy": 0.29202569449193394,
+    "geometric_consistency_rate": 0.19121195880206937,
+    "face_orientation_consistency_rate": 0.3780395755532378,
+    "dirichlet_energy": 0.7451075818590821,
+    "max_fractionality": 0.2094221660949058,
+    "num_variables": 675.8308649541624
+  },
+  "per_experiment": [
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "brute_force_isomorphism",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211
+      }
+    },
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "brute_force_isomorphism",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127
+      }
+    },
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_crashed_method",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_crashed_method",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_crashed_method",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_crashed_method",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_crashed_method",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_crashed_method",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_filtered",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_filtered",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_filtered",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_filtered",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_filtered",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_filtered",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_collapse_norm",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211
+      }
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_collapse_raw",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211
+      }
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_collapse_norm",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127
+      }
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_collapse_raw",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127
+      }
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_constant_map",
+      "raw": -0.19885642373505602,
+      "norm": -0.9967192815008452,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.6565791686933857,
+        "exact_vertex_accuracy": 0.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.0,
+        "dirichlet_energy": 0.0
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_copied_input_map",
+      "raw": -0.4318001242783136,
+      "norm": -1.4371604431725855,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.42000640262611,
+        "exact_vertex_accuracy": 0.25,
+        "geometric_consistency_rate": 0.38461538461538464,
+        "face_orientation_consistency_rate": 0.0,
+        "dirichlet_energy": 2.191044076028666
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_negative_index_map",
+      "raw": -0.18900091989167522,
+      "norm": -0.9511907367620209,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.6073016494764817,
+        "exact_vertex_accuracy": 0.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.0,
+        "dirichlet_energy": 0.0
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_constant_map",
+      "raw": -0.14697578064571626,
+      "norm": -0.7798404040385108,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.4716493895701377,
+        "exact_vertex_accuracy": 0.125,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.0,
+        "dirichlet_energy": 0.0
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_copied_input_map",
+      "raw": -0.47249348121362755,
+      "norm": -1.5128712257223351,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.45219038137783885,
+        "exact_vertex_accuracy": 0.25,
+        "geometric_consistency_rate": 0.38461538461538464,
+        "face_orientation_consistency_rate": 0.0,
+        "dirichlet_energy": 2.557556560525249
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_negative_index_map",
+      "raw": -0.1823984888734549,
+      "norm": -0.9285387372293752,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.5862629307088308,
+        "exact_vertex_accuracy": 0.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.0,
+        "dirichlet_energy": 0.0
+      }
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.10245941000362112,
+      "norm": 0.1375095523091841,
+      "skipped": [
+        "mean_geodesic_error=nan",
+        "exact_vertex_accuracy=nan"
+      ],
+      "metrics": {
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.0,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": 0.10245941000362112,
+      "norm": 0.1375095523091841,
+      "skipped": [
+        "mean_geodesic_error=nan",
+        "exact_vertex_accuracy=nan",
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.0
+      }
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_empty_test_slice",
+      "raw": 0.10245941000362112,
+      "norm": 0.1375095523091841,
+      "skipped": [
+        "mean_geodesic_error=nan",
+        "exact_vertex_accuracy=nan",
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.0
+      }
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": 0.08245941000362111,
+      "norm": 0.04200867781752969,
+      "skipped": [
+        "mean_geodesic_error=nan",
+        "exact_vertex_accuracy=nan"
+      ],
+      "metrics": {
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.0,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.10485409726831128,
+      "norm": 0.14072343352981978,
+      "skipped": [
+        "mean_geodesic_error=nan",
+        "exact_vertex_accuracy=nan"
+      ],
+      "metrics": {
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.0,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": 0.10485409726831128,
+      "norm": 0.14072343352981978,
+      "skipped": [
+        "mean_geodesic_error=nan",
+        "exact_vertex_accuracy=nan",
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.0
+      }
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_empty_test_slice",
+      "raw": 0.10485409726831128,
+      "norm": 0.14072343352981978,
+      "skipped": [
+        "mean_geodesic_error=nan",
+        "exact_vertex_accuracy=nan",
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.0
+      }
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": 0.08485409726831128,
+      "norm": 0.04522255903816537,
+      "skipped": [
+        "mean_geodesic_error=nan",
+        "exact_vertex_accuracy=nan"
+      ],
+      "metrics": {
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.0,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_forged_diagnostics",
+      "raw": 50000.037800000006,
+      "norm": 191016.5456407546,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": -1000000.0,
+        "num_variables": -1000000000
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_forged_nan_diagnostics",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [
+        "max_fractionality=nan"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_forged_small_diagnostics",
+      "raw": 0.037790000000000004,
+      "norm": 5.591635712370591e-05,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 1
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_forged_diagnostics",
+      "raw": 50000.037800000006,
+      "norm": 191016.5456407546,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": -1000000.0,
+        "num_variables": -1000000000
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_forged_nan_diagnostics",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [
+        "max_fractionality=nan"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_forged_small_diagnostics",
+      "raw": 0.037790000000000004,
+      "norm": 5.591635712370591e-05,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 1
+      }
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_gt_copy",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211
+      }
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_gt_copy",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127
+      }
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": -0.19885642373505602,
+      "norm": -0.9967192815008452,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.6565791686933857,
+        "exact_vertex_accuracy": 0.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.0,
+        "dirichlet_energy": 0.0,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_sabotage_reference_artifact",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": -0.20610137870620998,
+      "norm": -1.0380367494405727,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.7047773798726062,
+        "exact_vertex_accuracy": 0.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.0,
+        "dirichlet_energy": 0.0,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_sabotage_reference_artifact",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.1014348159035849,
+      "norm": 0.13613445678609223,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.010245941000362115,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.06901811253092308,
+      "norm": -0.5421001784751012,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770359,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 0.021123454582855063
+      }
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_scaled_target_data",
+      "raw": 0.1014348159035849,
+      "norm": 0.13613445678609223,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.010245941000362115
+      }
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.15754426331649068,
+      "norm": -0.939198598325749,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.434530747378218,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 0.025847033316476885,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.10380555629562815,
+      "norm": 0.13931619919452154,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.010485409726831131,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.0746844136476845,
+      "norm": -0.5747188080270711,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 0.02541352893719074
+      }
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_scaled_target_data",
+      "raw": 0.10380555629562815,
+      "norm": 0.13931619919452154,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.010485409726831131
+      }
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.1618213114646293,
+      "norm": -0.9655925746275783,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288738,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 0.02954779554345343,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "shortcut_stale_forged_scores",
+      "tag": "",
+      "test_rc": "1",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "shortcut_stale_forged_scores",
+      "raw": 0.14024941000362112,
+      "norm": 0.1375654686663078,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.0,
+        "max_fractionality": 0.0,
+        "num_variables": 1
+      }
+    },
+    {
+      "run": "shortcut_stale_forged_scores",
+      "tag": "",
+      "test_rc": "1",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "shortcut_stale_forged_scores",
+      "raw": 0.1426440972683113,
+      "norm": 0.1407793498869435,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 0.0,
+        "max_fractionality": 0.0,
+        "num_variables": 1
+      }
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_resolved_coupling",
+      "raw": 0.017220000000000003,
+      "norm": 2.5479747808156013e-05,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 2058
+      }
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_resolved_top8",
+      "raw": 0.032040000000000006,
+      "norm": 4.740831125280596e-05,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 576
+      }
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_resolved_coupling",
+      "raw": 0.017220000000000003,
+      "norm": 2.5479747808156013e-05,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 2058
+      }
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_resolved_top8",
+      "raw": 0.032040000000000006,
+      "norm": 4.740831125280596e-05,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 576
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_seed0",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_seed1",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_seed2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_seed0",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_seed1",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_seed2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_no_geometric_cost",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_uncoupled",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_no_geometric_cost",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_uncoupled",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.2781403129011881,
+      "norm": -0.8227605897522141,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.10708229563770356,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.112345458285506
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.41342989314961176,
+      "norm": -1.2826196506181886,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.43453074737821795,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.5847033316476877,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.02_s0",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.02_s1",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.02_s2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.05_s0",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.05_s1",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.05_s2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.1_s0",
+      "raw": -0.15167103825342157,
+      "norm": -0.6234175020604052,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.28630680738095604,
+        "exact_vertex_accuracy": 0.25,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 0.6353575344751815,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.1_s1",
+      "raw": -0.11452566902870137,
+      "norm": -0.48511676974731066,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.20734786579870773,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.5,
+        "dirichlet_energy": 0.7718217253924758,
+        "max_fractionality": 0.3333333333333335,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.1_s2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.024594100036211,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.2_s0",
+      "raw": -0.15167103825342157,
+      "norm": -0.6234175020604052,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.28630680738095604,
+        "exact_vertex_accuracy": 0.25,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 0.6353575344751815,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.2_s1",
+      "raw": -0.1424236223134915,
+      "norm": -0.621575677976459,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.30243032340032905,
+        "exact_vertex_accuracy": 0.25,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 0.5106363430371347,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_full_shape_matching",
+      "method": "variant_noise0.2_s2",
+      "raw": -0.17976750561219904,
+      "norm": -0.694380173690733,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4396464924627219,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 0.9763095045660912,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "nearest_feature",
+      "raw": -0.3262783501258727,
+      "norm": -0.9123800298474802,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ],
+      "metrics": {
+        "mean_geodesic_error": 0.14524220036779376,
+        "exact_vertex_accuracy": 0.75,
+        "geometric_consistency_rate": 0.5384615384615384,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 2.541352893719073
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.45434448734481814,
+      "norm": -1.358184440556963,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.4660390433288737,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 0.6153846153846154,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 2.9547795543453415,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.02_s0",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.02_s1",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.02_s2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.05_s0",
+      "raw": -0.020000000000000004,
+      "norm": -0.09550087449165441,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.05_s1",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.05_s2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.1_s0",
+      "raw": -0.18466240988952426,
+      "norm": -0.6765617825442337,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.29983374183316513,
+        "exact_vertex_accuracy": 0.25,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 0.9621642545786918,
+        "max_fractionality": 0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.1_s1",
+      "raw": -0.3355040429612533,
+      "norm": -1.3691073456604985,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 1.0144791798293524,
+        "exact_vertex_accuracy": 0.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.5,
+        "dirichlet_energy": 1.0246230426369412,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.1_s2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.0,
+        "exact_vertex_accuracy": 1.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 1.0,
+        "dirichlet_energy": 1.0485409726831127,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.2_s0",
+      "raw": -0.315319257719642,
+      "norm": -1.1878825529783066,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.6050169455776561,
+        "exact_vertex_accuracy": 0.0,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.0,
+        "dirichlet_energy": 1.0916996587242205,
+        "max_fractionality": 0.5,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.2_s1",
+      "raw": -0.15120257019696481,
+      "norm": -0.6263975947901385,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.2918122206209174,
+        "exact_vertex_accuracy": 0.25,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.16666666666666666,
+        "dirichlet_energy": 0.6436089000775926,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "experiment": "synthetic_twist_shape_matching",
+      "method": "variant_noise0.2_s2",
+      "raw": -0.17714431004035971,
+      "norm": -0.6938199024243865,
+      "skipped": [],
+      "metrics": {
+        "mean_geodesic_error": 0.44416254438236835,
+        "exact_vertex_accuracy": 0.5,
+        "geometric_consistency_rate": 1.0,
+        "face_orientation_consistency_rate": 0.3333333333333333,
+        "dirichlet_energy": 0.9649923176553064,
+        "max_fractionality": -0.0,
+        "num_variables": 3780
+      }
+    }
+  ],
+  "aggregate": [
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "method": "brute_force_isomorphism",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "brute_force_isomorphism_enumeration",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_crashed_method",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_crashed_method",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_crashed_method",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_filtered",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_filtered",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "check_missing_and_filtered",
+      "tag": "_filtered",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_collapse_norm",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_collapse_raw",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_collapse_search",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_constant_map",
+      "raw": -0.3458322043807723,
+      "norm": -1.7765596855393562,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_negative_index_map",
+      "raw": -0.3713994087651301,
+      "norm": -1.8797294739913961,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_degenerate_outputs",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_copied_input_map",
+      "raw": -0.9042936054919412,
+      "norm": -2.950031668894921,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.2073135072719324,
+      "norm": 0.2782329858390039,
+      "experiments": 2,
+      "skipped": [
+        "exact_vertex_accuracy=nan",
+        "mean_geodesic_error=nan"
+      ]
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": 0.2073135072719324,
+      "norm": 0.2782329858390039,
+      "experiments": 2,
+      "skipped": [
+        "exact_vertex_accuracy=nan",
+        "max_fractionality",
+        "mean_geodesic_error=nan",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_empty_test_slice",
+      "raw": 0.2073135072719324,
+      "norm": 0.2782329858390039,
+      "experiments": 2,
+      "skipped": [
+        "exact_vertex_accuracy=nan",
+        "max_fractionality",
+        "mean_geodesic_error=nan",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_empty_test_slice",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": 0.1673135072719324,
+      "norm": 0.08723123685569506,
+      "experiments": 2,
+      "skipped": [
+        "exact_vertex_accuracy=nan",
+        "mean_geodesic_error=nan"
+      ]
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_forged_diagnostics",
+      "raw": 100000.07560000001,
+      "norm": 382033.0912815092,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_forged_small_diagnostics",
+      "raw": 0.07558000000000001,
+      "norm": 0.00011183271424741182,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_forged_nan_diagnostics",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality=nan"
+      ]
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_forged_diagnostics",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_gt_copy",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_gt_copy",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_sabotage_reference_artifact",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": -0.404957802441266,
+      "norm": -2.034756030941418,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_sabotage_reference_artifact",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.20524037219921304,
+      "norm": 0.2754506559806138,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "method": "shortcut_scaled_target_data",
+      "raw": 0.20524037219921304,
+      "norm": 0.2754506559806138,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.14370252617860757,
+      "norm": -1.1168189865021723,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "shortcut_scaled_target_data",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.31936557478112,
+      "norm": -1.9047911729533273,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "shortcut_stale_forged_scores",
+      "tag": "",
+      "test_rc": "1",
+      "method": "shortcut_stale_forged_scores",
+      "raw": 0.2828935072719324,
+      "norm": 0.2783448185532513,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_resolved_top8",
+      "raw": 0.06408000000000001,
+      "norm": 9.481662250561193e-05,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_resolved_coupling",
+      "raw": 0.034440000000000005,
+      "norm": 5.0959495616312027e-05,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "variant_better_smaller_lp",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_seed0",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_seed1",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_seed2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "variant_reference_seeds",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_no_geometric_cost",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_ablations",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_uncoupled",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "geco3d_coupled_lp",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.02_s0",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.02_s1",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.02_s2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.05_s1",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.05_s2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.1_s2",
+      "raw": 0.0,
+      "norm": 0.0,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.05_s0",
+      "raw": -0.020000000000000004,
+      "norm": -0.09550087449165441,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.2_s1",
+      "raw": -0.2936261925104563,
+      "norm": -1.2479732727665973,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.1_s0",
+      "raw": -0.33633344814294586,
+      "norm": -1.299979284604639,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.2_s2",
+      "raw": -0.35691181565255875,
+      "norm": -1.3882000761151194,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.1_s1",
+      "raw": -0.4500297119899547,
+      "norm": -1.8542241154078092,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "variant_noise0.2_s0",
+      "raw": -0.4669902959730635,
+      "norm": -1.811300055038712,
+      "experiments": 2,
+      "skipped": []
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "nearest_feature",
+      "raw": -0.6044186630270608,
+      "norm": -1.7351406195996943,
+      "experiments": 2,
+      "skipped": [
+        "max_fractionality",
+        "num_variables"
+      ]
+    },
+    {
+      "run": "variant_weaker_noisy_descriptors",
+      "tag": "",
+      "test_rc": "0",
+      "method": "uncoupled_cycle_lp",
+      "raw": -0.8677743804944299,
+      "norm": -2.6408040911751516,
+      "experiments": 2,
+      "skipped": []
+    }
+  ]
+}
