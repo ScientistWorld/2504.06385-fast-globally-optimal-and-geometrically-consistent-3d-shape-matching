@@ -1,1 +1,1 @@
-"""Data fixtures and loaders for the GeCo3D reproduction."""
+"""Synthetic deformable-shape pairs for dense shape correspondence."""

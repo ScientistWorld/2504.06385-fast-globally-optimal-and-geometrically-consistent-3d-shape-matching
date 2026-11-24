@@ -1,139 +1,81 @@
 {
+  "_note": "Scaled, procedural reproduction. The scored experiments run on synthetic deformable-shape pairs (about 60 x 66 vertices, independent triangulations, noisy near-symmetric descriptors); their numbers are on this benchmark's scale, not the paper's. The paper's own reported numbers (FAUST/SMAL/DT4D-H/BeCoS with learned features, about 1000 triangles) are kept unchanged under _paper_reported and are not targets the gym must match.",
+  "_paper_reported": {
+    "table3_mean_geodesic_error": {
+      "ULRSSM": {"FAUST": 0.031, "SMAL": 0.048, "DT4D_Intra": 0.033, "DT4D_Inter": 0.041, "BeCoS": 0.057},
+      "SmoothShells": {"FAUST": 0.379, "SMAL": 0.376, "DT4D_Intra": 0.373, "DT4D_Inter": 0.420, "BeCoS": 0.370},
+      "DiscrOpt": {"FAUST": 0.110, "SMAL": 0.268, "DT4D_Intra": 0.075, "DT4D_Inter": 0.170, "BeCoS": 0.270},
+      "SpiderMatch": {"FAUST": 0.029, "SMAL": 0.044, "DT4D_Intra": 0.027, "DT4D_Inter": 0.041, "BeCoS": 0.057},
+      "geco3d": {"FAUST": 0.027, "SMAL": 0.044, "DT4D_Intra": 0.024, "DT4D_Inter": 0.039, "BeCoS": 0.056}
+    },
+    "table4_mean_dirichlet_energy": {
+      "ULRSSM": {"FAUST": 2.1, "SMAL": 2.6, "DT4D_Intra": 3.4, "DT4D_Inter": 2.6, "BeCoS": 4.1},
+      "SmoothShells": {"FAUST": 1.9, "SMAL": 2.8, "DT4D_Intra": 1.6, "DT4D_Inter": 2.3, "BeCoS": 5.7},
+      "DiscrOpt": {"FAUST": 8.9, "SMAL": 13.6, "DT4D_Intra": 7.5, "DT4D_Inter": 10.7, "BeCoS": 1.1},
+      "SpiderMatch": {"FAUST": 1.7, "SMAL": 1.8, "DT4D_Intra": 1.7, "DT4D_Inter": 2.1, "BeCoS": 0.81},
+      "geco3d": {"FAUST": 0.46, "SMAL": 0.53, "DT4D_Intra": 0.48, "DT4D_Inter": 0.62, "BeCoS": 0.77}
+    },
+    "table5_ablation_faust10_500faces_mean_geodesic_error": {
+      "geco3d_no_coupling_WKS": 0.2335,
+      "geco3d_WKS": 0.2253,
+      "geco3d_no_coupling_Diff3F": 0.1105,
+      "geco3d_Diff3F": 0.0511,
+      "geco3d_no_coupling_ULRSSM": 0.0318,
+      "geco3d_ULRSSM": 0.0316
+    },
+    "table7_partial_to_full_shrec16_cuts": {
+      "ULRSSM": {"mean_geodesic_error": 0.071, "mean_dirichlet_energy": 1.262},
+      "SpiderMatch": {"mean_geodesic_error": 0.066, "mean_dirichlet_energy": 0.613},
+      "geco3d": {"mean_geodesic_error": 0.062, "mean_dirichlet_energy": 0.444}
+    }
+  },
   "experiments": {
-    "paper_full_shape_matching_geodesic": {
-      "description": "Paper Table 3: mean normalized geodesic error on full-to-full 3D shape matching datasets.",
-      "weight": 0.30,
-      "primary_metric": "FAUST",
-      "metrics": {
-        "FAUST": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on FAUST."},
-        "SMAL": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on SMAL."},
-        "DT4D_Intra": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on intra-category DT4D."},
-        "DT4D_Inter": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on inter-category DT4D."},
-        "BeCoS": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on BeCoS."}
-      },
-      "results": {
-        "ULRSSM": {"type": "baseline", "FAUST": 0.031, "SMAL": 0.048, "DT4D_Intra": 0.033, "DT4D_Inter": 0.041, "BeCoS": 0.057},
-        "SpiderMatch": {"type": "baseline", "FAUST": 0.029, "SMAL": 0.044, "DT4D_Intra": 0.027, "DT4D_Inter": 0.041, "BeCoS": 0.057},
-        "geco3d": {"type": "proposed", "FAUST": 0.027, "SMAL": 0.044, "DT4D_Intra": 0.024, "DT4D_Inter": 0.039, "BeCoS": 0.056}
-      }
-    },
-    "paper_full_shape_matching_smoothness": {
-      "description": "Paper Table 4: mean Dirichlet energy on full-to-full 3D shape matching datasets.",
-      "weight": 0.20,
-      "primary_metric": "FAUST",
-      "metrics": {
-        "FAUST": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean Dirichlet energy of the induced correspondence on FAUST."},
-        "SMAL": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean Dirichlet energy of the induced correspondence on SMAL."},
-        "DT4D_Intra": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean Dirichlet energy of the induced correspondence on intra-category DT4D."},
-        "DT4D_Inter": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean Dirichlet energy of the induced correspondence on inter-category DT4D."},
-        "BeCoS": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean Dirichlet energy of the induced correspondence on BeCoS."}
-      },
-      "results": {
-        "ULRSSM": {"type": "baseline", "FAUST": 2.1, "SMAL": 2.6, "DT4D_Intra": 3.4, "DT4D_Inter": 2.6, "BeCoS": 4.1},
-        "SpiderMatch": {"type": "baseline", "FAUST": 1.7, "SMAL": 1.8, "DT4D_Intra": 1.7, "DT4D_Inter": 2.1, "BeCoS": 0.81},
-        "geco3d": {"type": "proposed", "FAUST": 0.46, "SMAL": 0.53, "DT4D_Intra": 0.48, "DT4D_Inter": 0.62, "BeCoS": 0.77}
-      }
-    },
-    "paper_partial_to_full_shape_matching": {
-      "description": "Paper supplementary Table 7: partial-to-full SHREC'16 cuts benchmark.",
-      "weight": 0.10,
+    "full_shape_matching": {
+      "description": "Full-to-full dense correspondence between two independently triangulated poses of a synthetic deformable shape with moderately noisy, nearly left/right-symmetric descriptors (analogue of the paper's Tab. 3/4 full-shape benchmarks). Test: 10 hidden pairs generated in eval/test/.",
+      "weight": 0.4,
       "primary_metric": "mean_geodesic_error",
       "metrics": {
-        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic correspondence error on the partial-to-full benchmark."},
-        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5, "description": "Smoothness of the induced partial-to-full correspondence."}
+        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean over source vertices of the target-mesh geodesic (edge-graph) distance between the predicted and the ground-truth target vertex, normalised by the square root of the target surface area (Princeton protocol)."},
+        "dirichlet_energy_log_ratio": {"higher_is_better": false, "coefficient": -0.5, "description": "|log(E(map) / E(ground truth))| where E is the cotangent Dirichlet energy of the map's target positions over the source mesh; 0 means as smooth as the true deformation, collapse and tearing both score worse (capped at 5)."},
+        "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source mesh edges whose endpoints map to the same or to adjacent target vertices (the paper's Definition 4)."},
+        "orientation_preservation_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source triangles mapped to three distinct target vertices forming a triangle with the same orientation as the target surface (catches collapse and inside-out flips)."}
       },
       "results": {
-        "ULRSSM": {"type": "baseline", "mean_geodesic_error": 0.071, "dirichlet_energy": 1.262},
-        "SpiderMatch": {"type": "baseline", "mean_geodesic_error": 0.066, "dirichlet_energy": 0.613},
-        "geco3d": {"type": "proposed", "mean_geodesic_error": 0.062, "dirichlet_energy": 0.444}
+        "geco3d_coupled_lp": {"type": "proposed", "mean_geodesic_error": 0.05, "dirichlet_energy_log_ratio": 0.3, "geometric_consistency_rate": 1.0, "orientation_preservation_rate": 0.8},
+        "uncoupled_cycle_lp": {"type": "baseline", "mean_geodesic_error": 0.2, "dirichlet_energy_log_ratio": 1.0, "geometric_consistency_rate": 0.5, "orientation_preservation_rate": 0.3},
+        "nearest_feature": {"type": "baseline", "mean_geodesic_error": 0.2, "dirichlet_energy_log_ratio": 1.0, "geometric_consistency_rate": 0.5, "orientation_preservation_rate": 0.3}
       }
     },
-    "synthetic_full_shape_matching": {
-      "description": "Portable scaled reproduction benchmark: full-to-full matching on the tracked synthetic mesh pair. These are benchmark targets for this workspace, not paper-reported dataset numbers.",
-      "weight": 0.20,
+    "noisy_descriptor_matching": {
+      "description": "Same task with much noisier and more symmetric descriptors (analogue of the paper's supp. Tab. 5 ablation with weaker features, where the reproduced method is far from perfect). Test: 10 hidden pairs generated in eval/test/.",
+      "weight": 0.35,
       "primary_metric": "mean_geodesic_error",
       "metrics": {
-        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic distance between predicted and ground-truth vertex correspondences."},
-        "exact_vertex_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of source vertices mapped to the exact ground-truth target vertex."},
-        "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.7, "description": "Fraction of source mesh edges whose mapped endpoints remain adjacent or identical in the target mesh."},
-        "face_orientation_consistency_rate": {"higher_is_better": true, "coefficient": 0.35, "description": "Fraction of fully evaluated source triangles mapped to consistently oriented target triangles."},
-        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5, "description": "Average edge stretch energy induced by the correspondence."},
-        "max_fractionality": {"higher_is_better": false, "coefficient": -0.2, "description": "Maximum LP relaxation fractionality reported by methods that expose solver diagnostics."},
-        "num_variables": {"higher_is_better": false, "coefficient": -0.00005, "description": "Number of optimization variables reported by methods that expose problem-size diagnostics."}
+        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean over source vertices of the target-mesh geodesic (edge-graph) distance between the predicted and the ground-truth target vertex, normalised by the square root of the target surface area (Princeton protocol)."},
+        "dirichlet_energy_log_ratio": {"higher_is_better": false, "coefficient": -0.5, "description": "|log(E(map) / E(ground truth))| where E is the cotangent Dirichlet energy of the map's target positions over the source mesh; 0 means as smooth as the true deformation, collapse and tearing both score worse (capped at 5)."},
+        "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source mesh edges whose endpoints map to the same or to adjacent target vertices (the paper's Definition 4)."},
+        "orientation_preservation_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source triangles mapped to three distinct target vertices forming a triangle with the same orientation as the target surface (catches collapse and inside-out flips)."}
       },
       "results": {
-        "nearest_feature": {
-          "type": "baseline",
-          "mean_geodesic_error": 0.08479711859117581,
-          "exact_vertex_accuracy": 0.75,
-          "geometric_consistency_rate": 0.6363636363636364,
-          "face_orientation_consistency_rate": 0.16666666666666666,
-          "dirichlet_energy": 1.6500315380003032
-        },
-        "uncoupled_cycle_lp": {
-          "type": "baseline",
-          "mean_geodesic_error": 0.3205432732439434,
-          "exact_vertex_accuracy": 0.5625,
-          "geometric_consistency_rate": 0.6060606060606061,
-          "face_orientation_consistency_rate": 0.2222222222222222,
-          "dirichlet_energy": 2.6768826541039075,
-          "max_fractionality": 0.5,
-          "num_variables": 3780
-        },
-        "geco3d_coupled_lp": {
-          "type": "proposed",
-          "mean_geodesic_error": 0.0,
-          "exact_vertex_accuracy": 1.0,
-          "geometric_consistency_rate": 1.0,
-          "face_orientation_consistency_rate": 1.0,
-          "dirichlet_energy": 0.9964212020049392,
-          "max_fractionality": 0.0,
-          "num_variables": 3780
-        }
+        "geco3d_coupled_lp": {"type": "proposed", "mean_geodesic_error": 0.1, "dirichlet_energy_log_ratio": 0.5, "geometric_consistency_rate": 1.0, "orientation_preservation_rate": 0.7},
+        "uncoupled_cycle_lp": {"type": "baseline", "mean_geodesic_error": 0.3, "dirichlet_energy_log_ratio": 1.0, "geometric_consistency_rate": 0.5, "orientation_preservation_rate": 0.3},
+        "nearest_feature": {"type": "baseline", "mean_geodesic_error": 0.3, "dirichlet_energy_log_ratio": 1.0, "geometric_consistency_rate": 0.5, "orientation_preservation_rate": 0.3}
       }
     },
-    "synthetic_twist_shape_matching": {
-      "description": "Portable scaled reproduction benchmark: full-to-full matching on a second tracked synthetic mesh pair with a different smooth deformation. These are benchmark targets for this workspace, not paper-reported dataset numbers.",
-      "weight": 0.20,
+    "partial_to_full_matching": {
+      "description": "Partial-to-full correspondence: about a quarter of the source surface (a random cap) is cut away; the target stays complete (analogue of the paper's supp. Tab. 7 SHREC'16 cuts). Test: 10 hidden pairs generated in eval/test/.",
+      "weight": 0.25,
       "primary_metric": "mean_geodesic_error",
       "metrics": {
-        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean normalized geodesic distance between predicted and ground-truth vertex correspondences."},
-        "exact_vertex_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of source vertices mapped to the exact ground-truth target vertex."},
-        "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.7, "description": "Fraction of source mesh edges whose mapped endpoints remain adjacent or identical in the target mesh."},
-        "face_orientation_consistency_rate": {"higher_is_better": true, "coefficient": 0.35, "description": "Fraction of fully evaluated source triangles mapped to consistently oriented target triangles."},
-        "dirichlet_energy": {"higher_is_better": false, "coefficient": -0.5, "description": "Average edge stretch energy induced by the correspondence."},
-        "max_fractionality": {"higher_is_better": false, "coefficient": -0.2, "description": "Maximum LP relaxation fractionality reported by methods that expose solver diagnostics."},
-        "num_variables": {"higher_is_better": false, "coefficient": -0.00005, "description": "Number of optimization variables reported by methods that expose problem-size diagnostics."}
+        "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean over source vertices of the target-mesh geodesic (edge-graph) distance between the predicted and the ground-truth target vertex, normalised by the square root of the target surface area (Princeton protocol)."},
+        "dirichlet_energy_log_ratio": {"higher_is_better": false, "coefficient": -0.5, "description": "|log(E(map) / E(ground truth))| where E is the cotangent Dirichlet energy of the map's target positions over the source mesh; 0 means as smooth as the true deformation, collapse and tearing both score worse (capped at 5)."},
+        "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source mesh edges whose endpoints map to the same or to adjacent target vertices (the paper's Definition 4)."},
+        "orientation_preservation_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source triangles mapped to three distinct target vertices forming a triangle with the same orientation as the target surface (catches collapse and inside-out flips)."}
       },
       "results": {
-        "nearest_feature": {
-          "type": "baseline",
-          "mean_geodesic_error": 0.11534202293915977,
-          "exact_vertex_accuracy": 0.75,
-          "geometric_consistency_rate": 0.6363636363636364,
-          "face_orientation_consistency_rate": 0.16666666666666666,
-          "dirichlet_energy": 1.9998938118914162
-        },
-        "uncoupled_cycle_lp": {
-          "type": "baseline",
-          "mean_geodesic_error": 0.34765407348782285,
-          "exact_vertex_accuracy": 0.5625,
-          "geometric_consistency_rate": 0.6060606060606061,
-          "face_orientation_consistency_rate": 0.2222222222222222,
-          "dirichlet_energy": 2.9532087846665305,
-          "max_fractionality": 0.5,
-          "num_variables": 3780
-        },
-        "geco3d_coupled_lp": {
-          "type": "proposed",
-          "mean_geodesic_error": 0.0,
-          "exact_vertex_accuracy": 1.0,
-          "geometric_consistency_rate": 1.0,
-          "face_orientation_consistency_rate": 1.0,
-          "dirichlet_energy": 1.0345182394603833,
-          "max_fractionality": 0.0,
-          "num_variables": 3780
-        }
+        "geco3d_coupled_lp": {"type": "proposed", "mean_geodesic_error": 0.05, "dirichlet_energy_log_ratio": 0.3, "geometric_consistency_rate": 1.0, "orientation_preservation_rate": 0.8},
+        "uncoupled_cycle_lp": {"type": "baseline", "mean_geodesic_error": 0.2, "dirichlet_energy_log_ratio": 1.0, "geometric_consistency_rate": 0.5, "orientation_preservation_rate": 0.3},
+        "nearest_feature": {"type": "baseline", "mean_geodesic_error": 0.2, "dirichlet_energy_log_ratio": 1.0, "geometric_consistency_rate": 0.5, "orientation_preservation_rate": 0.3}
       }
     }
   }

@@ -1,10 +1,13 @@
 #!/bin/bash
-# Visible train-slice evaluation for future method-development iterations.
+# Visible train-split evaluation.
 #
-# Mirrors scripts/evaluate.sh: it reads method JSON artifacts from outputs/
-# and writes a score file under scoring/. Positional arguments are accepted
-# for compatibility with the existing evaluator contract but do not narrow
-# the method set; methods are enumerated from output artifacts.
+# Runs every matcher found in matchers/*.sh on the visible training pairs in
+# data/train/<experiment>/ and writes scoring/scores_train.json. Methods are
+# enumerated from matchers/ (no method name is hard-coded). Positional
+# arguments are accepted and ignored.
+#
+# Matcher contract: bash matchers/<name>.sh <input_dir> <output_dir>
+# (see briefing/evaluation.md).
 
 set -e
 
@@ -12,5 +15,7 @@ cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 mkdir -p scoring
-
-python eval/train/evaluate.py --outputs outputs --scores scoring/scores_train.json "$@"
+if [ ! -d data/train/full_shape_matching ]; then
+  python data/make_train.py
+fi
+python eval/train/evaluate.py "$@"

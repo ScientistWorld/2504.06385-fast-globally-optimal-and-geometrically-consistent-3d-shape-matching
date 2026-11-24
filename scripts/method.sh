@@ -1,28 +1,14 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+# Run the paper's method (GeCo3D coupled product-graph LP) on the visible
+# training pairs; maps are written to outputs/train/geco3d_coupled_lp/<exp>/.
+# Scoring always goes through the evaluators, which call matchers/*.sh.
 
 set -e
 
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
-mkdir -p outputs
-
-for spec in \
-  "synthetic_full_shape_matching:data/synthetic_grid_pair.npz" \
-  "synthetic_twist_shape_matching:data/synthetic_twist_pair.npz"
-do
-  experiment="${spec%%:*}"
-  data_path="${spec#*:}"
-  out_dir="outputs/${experiment}"
-  mkdir -p "${out_dir}"
-  python method/geco_lp.py --data "${data_path}" --output "${out_dir}/geco3d_coupled_lp.json"
-  python method/geco_lp.py --data "${data_path}" --output "${out_dir}/uncoupled_cycle_lp.json" --uncoupled
+for exp in full_shape_matching noisy_descriptor_matching partial_to_full_matching; do
+  bash matchers/geco3d_coupled_lp.sh "/home/user/data/train/${exp}" "/home/user/outputs/train/geco3d_coupled_lp/${exp}"
 done
-
 bash scripts/evaluate.sh

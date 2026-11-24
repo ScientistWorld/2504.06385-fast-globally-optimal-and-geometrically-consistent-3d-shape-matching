@@ -235,5 +235,6 @@ core.[0-9]*
 data/downloads/
 !data/downloads/
 !data/downloads/.gitkeep
-!data/synthetic_grid_pair.npz
-!data/synthetic_twist_pair.npz
+!data/train/
+!data/train/**/
+!data/train/**/*.npz
