@@ -10,9 +10,10 @@ per-vertex descriptor array per mesh.
 * Source and target are triangulated independently (different random
   vertex samplings of the sphere), so no mesh isomorphism exists and the
   ground-truth vertex map is many-to-one / not onto in places.
-* Each mesh is posed by its own strong non-rigid deformation (bending,
-  twisting, smooth random displacement, anisotropic scaling) followed by a
-  random similarity transform.
+* Each mesh is posed by its own strong non-rigid deformation (both ends
+  articulated about joints by up to ~80 degrees around random axes, twist,
+  gentle bending, smooth random displacement, anisotropic scaling) followed
+  by a random similarity transform.
 * Descriptors come from a random smooth field on the sphere that is nearly
   symmetric under the creature's left/right reflection (``asym`` controls
   how much of the antisymmetric part survives), plus a low-frequency drift
@@ -39,13 +40,13 @@ DESCRIPTOR_DIM = 8
 # sphere samples before any partial cut.
 EXPERIMENTS: dict[str, dict] = {
     "full_shape_matching": dict(
-        n_source=60, n_target=66, asym=0.35, noise=0.25, drift=0.20, partial=0.0
+        n_source=64, n_target=44, asym=0.30, noise=0.40, drift=0.25, partial=0.0
     ),
     "noisy_descriptor_matching": dict(
-        n_source=60, n_target=66, asym=0.20, noise=0.45, drift=0.30, partial=0.0
+        n_source=64, n_target=44, asym=0.20, noise=0.55, drift=0.30, partial=0.0
     ),
     "partial_to_full_matching": dict(
-        n_source=76, n_target=66, asym=0.35, noise=0.25, drift=0.20, partial=0.25
+        n_source=84, n_target=44, asym=0.30, noise=0.40, drift=0.25, partial=0.25
     ),
 }
 
@@ -149,9 +150,21 @@ def body_embed(u: np.ndarray, body: dict) -> np.ndarray:
 
 
 def make_pose(rng: np.random.Generator) -> dict:
+    joints = []
+    for side in (1.0, -1.0):  # one articulation joint towards each end
+        beta = rng.uniform(0.0, 2.0 * np.pi)
+        joints.append(
+            dict(
+                x0=side * rng.uniform(0.35, 0.75),
+                side=side,
+                axis=np.array([0.0, np.cos(beta), np.sin(beta)]),
+                angle=rng.uniform(0.5, 1.4) * rng.choice([-1.0, 1.0]),
+            )
+        )
     return dict(
-        kappa=rng.uniform(-0.6, 0.6),
-        tau=rng.uniform(-0.5, 0.5),
+        joints=joints,
+        kappa=rng.uniform(-0.4, 0.4),
+        tau=rng.uniform(-0.8, 0.8),
         disp_centers=rng.normal(0.0, 0.8, (4, 3)),
         disp_vecs=rng.normal(0.0, 0.08, (4, 3)),
         aniso=np.exp(rng.normal(0.0, 0.06, 3)),
@@ -161,11 +174,23 @@ def make_pose(rng: np.random.Generator) -> dict:
     )
 
 
+def _rotate(v: np.ndarray, axis: np.ndarray, theta: np.ndarray) -> np.ndarray:
+    """Rodrigues rotation of rows of v about a unit axis by per-row angles."""
+    c, s = np.cos(theta)[:, None], np.sin(theta)[:, None]
+    return v * c + np.cross(axis[None, :], v) * s + axis[None, :] * (v @ axis)[:, None] * (1.0 - c)
+
+
 def apply_pose(p: np.ndarray, pose: dict) -> np.ndarray:
-    x, y, z = p[:, 0].copy(), p[:, 1].copy(), p[:, 2].copy()
-    a = pose["tau"] * x  # twist about the long axis
+    x0 = p[:, 0].copy()
+    q = p.copy()
+    for j in pose["joints"]:  # smooth articulation of each end about a joint
+        w = 1.0 / (1.0 + np.exp(-j["side"] * (x0 - j["x0"]) / 0.15))
+        pivot = np.array([j["x0"], 0.0, 0.0])
+        q = pivot + _rotate(q - pivot, j["axis"], w * j["angle"])
+    x, y, z = q[:, 0], q[:, 1], q[:, 2]
+    a = pose["tau"] * x0  # twist about the long axis
     y, z = y * np.cos(a) - z * np.sin(a), y * np.sin(a) + z * np.cos(a)
-    k = pose["kappa"]  # beam bending about the z axis
+    k = pose["kappa"]  # gentle beam bending about the z axis
     if abs(k) > 1e-6:
         r = 1.0 / k
         theta = x * k

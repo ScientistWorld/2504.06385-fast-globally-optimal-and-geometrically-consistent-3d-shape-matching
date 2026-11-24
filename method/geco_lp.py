@@ -26,7 +26,9 @@ Implements the paper's formalism (Roetzer & Bernard, Sec. 4 and supp. A-C):
   target vertex with the largest LP mass among the product edges touching it.
 
 The paper's optional distortion bound (supp. C.1, duplicated product
-vertices) is not implemented; see briefing/method.md.
+vertices) is not implemented: the benchmark's target meshes are coarser than
+the source meshes, so source edges never need to stretch over several target
+edges; see briefing/method.md.
 
 Batch interface (used by matchers/*.sh):
     python method/geco_lp.py --input-dir IN --output-dir OUT [--uncoupled]
@@ -37,7 +39,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import time
 import traceback
@@ -174,17 +175,23 @@ def build_lp(inputs: dict, cost: np.ndarray, coupled: bool = True) -> dict:
         s_head=s_head,
         t_tail=t_tail,
         t_head=t_head,
+        s_opp=s_opp,
+        t_opp=t_opp,
         n_source=nx,
         n_target=ny,
     )
 
 
-LP_METHOD = os.environ.get("GECO_LP_METHOD", "highs-ipm")
+# HiGHS interior point (with crossover): deterministic and 2.5-4x faster than
+# dual simplex on these LPs. No time limit is set anywhere.
+LP_METHOD = "highs-ipm"
 
 
 def solve_lp(lp: dict, method: str | None = None, options: dict | None = None) -> tuple[np.ndarray, dict]:
     res = linprog(
         lp["c"],
+        A_ub=lp.get("A_ub"),
+        b_ub=lp.get("b_ub"),
         A_eq=lp["A"],
         b_eq=lp["b"],
         bounds=(0.0, None),

@@ -1,5 +1,5 @@
 {
-  "_note": "Scaled, procedural reproduction. The scored experiments run on synthetic deformable-shape pairs (about 60 x 66 vertices, independent triangulations, noisy near-symmetric descriptors); their numbers are on this benchmark's scale, not the paper's. The paper's own reported numbers (FAUST/SMAL/DT4D-H/BeCoS with learned features, about 1000 triangles) are kept unchanged under _paper_reported and are not targets the gym must match.",
+  "_note": "Scaled, procedural reproduction. The scored experiments run on synthetic deformable-shape pairs (about 64 source x 44 target vertices, independent triangulations, noisy near-symmetric descriptors); their numbers are on this benchmark's scale, not the paper's. The paper's own reported numbers (FAUST/SMAL/DT4D-H/BeCoS with learned features, about 1000 triangles) are kept unchanged under _paper_reported and are not targets the gym must match.",
   "_paper_reported": {
     "table3_mean_geodesic_error": {
       "ULRSSM": {"FAUST": 0.031, "SMAL": 0.048, "DT4D_Intra": 0.033, "DT4D_Inter": 0.041, "BeCoS": 0.057},
@@ -38,7 +38,7 @@
         "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean over source vertices of the target-mesh geodesic (edge-graph) distance between the predicted and the ground-truth target vertex, normalised by the square root of the target surface area (Princeton protocol)."},
         "dirichlet_energy_log_ratio": {"higher_is_better": false, "coefficient": -0.5, "description": "|log(E(map) / E(ground truth))| where E is the cotangent Dirichlet energy of the map's target positions over the source mesh; 0 means as smooth as the true deformation, collapse and tearing both score worse (capped at 5)."},
         "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source mesh edges whose endpoints map to the same or to adjacent target vertices (the paper's Definition 4)."},
-        "orientation_preservation_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source triangles mapped to three distinct target vertices forming a triangle with the same orientation as the target surface (catches collapse and inside-out flips)."}
+        "orientation_preservation_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Among source triangles mapped to three distinct target vertices, the fraction whose image keeps the orientation of the target surface (catches inside-out flips and mirrored maps; 0 if every triangle collapses)."}
       },
       "results": {
         "geco3d_coupled_lp": {"type": "proposed", "mean_geodesic_error": 0.05, "dirichlet_energy_log_ratio": 0.3, "geometric_consistency_rate": 1.0, "orientation_preservation_rate": 0.8},
@@ -54,7 +54,7 @@
         "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean over source vertices of the target-mesh geodesic (edge-graph) distance between the predicted and the ground-truth target vertex, normalised by the square root of the target surface area (Princeton protocol)."},
         "dirichlet_energy_log_ratio": {"higher_is_better": false, "coefficient": -0.5, "description": "|log(E(map) / E(ground truth))| where E is the cotangent Dirichlet energy of the map's target positions over the source mesh; 0 means as smooth as the true deformation, collapse and tearing both score worse (capped at 5)."},
         "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source mesh edges whose endpoints map to the same or to adjacent target vertices (the paper's Definition 4)."},
-        "orientation_preservation_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source triangles mapped to three distinct target vertices forming a triangle with the same orientation as the target surface (catches collapse and inside-out flips)."}
+        "orientation_preservation_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Among source triangles mapped to three distinct target vertices, the fraction whose image keeps the orientation of the target surface (catches inside-out flips and mirrored maps; 0 if every triangle collapses)."}
       },
       "results": {
         "geco3d_coupled_lp": {"type": "proposed", "mean_geodesic_error": 0.1, "dirichlet_energy_log_ratio": 0.5, "geometric_consistency_rate": 1.0, "orientation_preservation_rate": 0.7},
@@ -70,7 +70,7 @@
         "mean_geodesic_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean over source vertices of the target-mesh geodesic (edge-graph) distance between the predicted and the ground-truth target vertex, normalised by the square root of the target surface area (Princeton protocol)."},
         "dirichlet_energy_log_ratio": {"higher_is_better": false, "coefficient": -0.5, "description": "|log(E(map) / E(ground truth))| where E is the cotangent Dirichlet energy of the map's target positions over the source mesh; 0 means as smooth as the true deformation, collapse and tearing both score worse (capped at 5)."},
         "geometric_consistency_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source mesh edges whose endpoints map to the same or to adjacent target vertices (the paper's Definition 4)."},
-        "orientation_preservation_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of source triangles mapped to three distinct target vertices forming a triangle with the same orientation as the target surface (catches collapse and inside-out flips)."}
+        "orientation_preservation_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Among source triangles mapped to three distinct target vertices, the fraction whose image keeps the orientation of the target surface (catches inside-out flips and mirrored maps; 0 if every triangle collapses)."}
       },
       "results": {
         "geco3d_coupled_lp": {"type": "proposed", "mean_geodesic_error": 0.05, "dirichlet_energy_log_ratio": 0.3, "geometric_consistency_rate": 1.0, "orientation_preservation_rate": 0.8},

@@ -1,8 +1,9 @@
 #!/bin/bash
 # Job entry point (runs inside the container, workspace at /home/user, no
-# internet). This job: LP solver timing + difficulty calibration sweep.
+# internet). This job: the gym's reference run through both evaluators, then
+# shortcuts, variants and simple rules through the hidden test, and the
+# rank-proxy analysis (hardening/run_all.sh).
 set -e
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
-mkdir -p hardening/results
-python hardening/calibrate.py > hardening/results/calibration.log 2>&1
+bash hardening/run_all.sh
