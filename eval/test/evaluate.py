@@ -116,7 +116,7 @@ class Scorer:
         self.adj[ey[:, 1], ey[:, 0]] = True
         self.ex = _edges(fx)
         self.ci, self.cj, self.cw = _cotangent_terms(vx, fx)
-        self.e_ref = self._energy(np.asarray(pair["gt_positions"], dtype=float))
+        self.e_ref = self._energy(vy[self.gt])  # energy of the ground-truth vertex map
         self.worst_geo = float(np.mean(self.dist[:, self.gt].max(axis=0)) / self.sqrt_area)
 
     def _energy(self, p: np.ndarray) -> float:

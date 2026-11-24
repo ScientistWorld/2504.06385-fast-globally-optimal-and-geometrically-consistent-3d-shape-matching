@@ -8,8 +8,8 @@ per-vertex descriptor array per mesh.
   random set of mirrored bumps ("limbs"), mid-line bumps and one small
   asymmetric bump, defined over the unit sphere.
 * Source and target are triangulated independently (different random
-  vertex samplings of the sphere), so no mesh isomorphism exists and the
-  ground-truth vertex map is many-to-one / not onto in places.
+  vertex samplings of the sphere, the target about three times coarser), so
+  no mesh isomorphism exists and the ground-truth vertex map is many-to-one.
 * Each mesh is posed by its own strong non-rigid deformation (both ends
   articulated about joints by up to ~80 degrees around random axes, twist,
   gentle bending, smooth random displacement, anisotropic scaling) followed
@@ -39,13 +39,13 @@ DESCRIPTOR_DIM = 8
 # sphere samples before any partial cut.
 EXPERIMENTS: dict[str, dict] = {
     "full_shape_matching": dict(
-        n_source=64, n_target=44, asym=0.60, noise=0.40, drift=0.25, partial=0.0
+        n_source=96, n_target=32, asym=0.60, noise=0.40, drift=0.25, partial=0.0
     ),
     "noisy_descriptor_matching": dict(
-        n_source=64, n_target=44, asym=0.20, noise=0.55, drift=0.30, partial=0.0
+        n_source=96, n_target=32, asym=0.20, noise=0.55, drift=0.30, partial=0.0
     ),
     "partial_to_full_matching": dict(
-        n_source=84, n_target=44, asym=0.60, noise=0.40, drift=0.25, partial=0.25
+        n_source=128, n_target=32, asym=0.60, noise=0.40, drift=0.25, partial=0.25
     ),
 }
 

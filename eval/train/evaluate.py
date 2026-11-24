@@ -114,7 +114,7 @@ class PairGeometry:
 
         self.ex = _undirected_edges(fx)
         self.ci, self.cj, self.cw = _cot_weights(vx, fx)
-        self.e_gt = self._dirichlet(np.asarray(pair["gt_positions"], dtype=float))
+        self.e_gt = self._dirichlet(vy[self.gt])  # energy of the ground-truth vertex map
         self.worst_geodesic = float(
             np.mean(self.dist[:, self.gt].max(axis=0)) / self.sqrt_area
         )

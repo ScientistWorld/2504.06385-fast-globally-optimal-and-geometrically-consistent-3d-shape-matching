@@ -26,9 +26,9 @@ Implements the paper's formalism (Roetzer & Bernard, Sec. 4 and supp. A-C):
   target vertex with the largest LP mass among the product edges touching it.
 
 The paper's optional distortion bound (supp. C.1, duplicated product
-vertices) is not implemented: the benchmark's target meshes are coarser than
-the source meshes, so source edges never need to stretch over several target
-edges; see briefing/method.md.
+vertices) is not implemented: the benchmark's target meshes are about three
+times coarser than the source meshes, so source edges rarely need to stretch
+over several target edges; see briefing/method.md.
 
 Batch interface (used by matchers/*.sh):
     python method/geco_lp.py --input-dir IN --output-dir OUT [--uncoupled]
