@@ -1,8 +1,5 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: ""
+notes: "Calibration job 2: HiGHS IPM vs dual-simplex timing on the coupled LP, then a difficulty sweep (coarser targets, 4 noise levels + partial) over NN, smoothed NN, rigid ICP, GeCo3D, uncoupled LP and two GeCo3D variants."
